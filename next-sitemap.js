@@ -1,6 +1,6 @@
 /* eslint-env node */
 module.exports = {
-  siteUrl: 'ariel.artadevs.tech',
+  siteUrl: 'https://ariel.artadevs.tech',
   exclude: ['/404*', '/500*'],
   transform: async (config, path) => {
     return {

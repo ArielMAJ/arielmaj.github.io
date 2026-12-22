@@ -4,6 +4,7 @@ import GithubIcon from '../components/Icon/GithubIcon';
 import InstagramIcon from '../components/Icon/InstagramIcon';
 import LinkedInIcon from '../components/Icon/LinkedInIcon';
 import heroImage from '../images/header-background.webp';
+import portfolioImageEdgeSimPy from '../images/portfolio/edgesimpy-web.png';
 import porfolioImageFinancesManager from '../images/portfolio/finances-manager.png';
 import porfolioImageGitHubVisualization from '../images/portfolio/github-visualization.png';
 import profilepic from '../images/profilepic.png';
@@ -25,9 +26,12 @@ import {
  * Page meta data
  */
 export const homePageMeta: HomepageMeta = {
-  title: 'Ariel Menezes',
-  description: 'Learn more about my previous experiences, academic background, skills, and projects.',
+  title: 'Ariel Menezes | Software Engineer',
+  description:
+    'Software Engineer with over five years of experience in backend and distributed systems for banking and fintech. Ph.D. student in Computer Science at UFBA and professor at SENAI CIMATEC.',
 };
+
+export const siteUrl = 'https://ariel.artadevs.tech';
 
 /**
  * Section definition
@@ -54,15 +58,19 @@ export const heroData: Hero = {
   description: (
     <>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I'm a <strong className="text-stone-100">Full Stack Software Engineer</strong> at IBM, where I specialize in
-        developing and maintaining enterprise-grade applications using Java, Spring Boot, React, and Node.js. My role
-        involves creating scalable and efficient solutions that meet complex business needs. I am passionate about
-        leveraging modern technologies and Agile practices to deliver high-quality software while fostering
-        collaboration in cross-functional teams.{' '}
+        <strong className="text-stone-100">Software Engineer</strong> with over five years of experience building
+        customer-facing products and scalable backend systems in <strong className="text-stone-100">banking</strong> and{' '}
+        <strong className="text-stone-100">fintech</strong>. I also teach undergraduate Computing courses and research
+        AI-driven distributed decision making as a Computer Science Ph.D. student.
       </p>
     </>
   ),
   actions: [
+    {
+      href: `#${SectionId.Resume}`,
+      text: 'Experience',
+      primary: true,
+    },
     {
       href: `#${SectionId.Contact}`,
       text: 'Contact',
@@ -76,12 +84,12 @@ export const heroData: Hero = {
  */
 export const aboutData: About = {
   profileImageSrc: profilepic,
-  description: `I love challenges, learning new things and working in team projects. I'm always looking for opportunities to grow and improve my skills and network!`,
+  description: `I work across the full stack with a strong focus on backend architecture, distributed systems, and cloud infrastructure. Alongside delivery, I often act as a technical reference: mentoring peers, reviewing code, and contributing to architectural decisions. I care about maintainable code, reliable systems, and teams that grow together.`,
   aboutItems: [
     {label: 'Nationality', text: 'Brazilian', Icon: FlagIcon},
-    {label: 'Interests', text: 'Web Engineering, A.I., building impactful software solutions.', Icon: SparklesIcon},
-    {label: 'Study', text: 'Federal University of Bahia (UFBA)', Icon: AcademicCapIcon},
-    {label: 'Employment', text: 'IBM', Icon: BuildingOffice2Icon},
+    {label: 'Interests', text: 'Distributed systems, backend architecture, applied A.I.', Icon: SparklesIcon},
+    {label: 'Study', text: 'Ph.D. in Computer Science, UFBA', Icon: AcademicCapIcon},
+    {label: 'Employment', text: 'Certisign, SENAI CIMATEC', Icon: BuildingOffice2Icon},
   ],
 };
 
@@ -90,99 +98,72 @@ export const aboutData: About = {
  */
 export const skills: SkillGroup[] = [
   {
-    name: 'Spoken Languages',
+    name: 'Backend',
     skills: [
-      {
-        name: 'English (Fluent)',
-      },
-      {
-        name: 'Brazilian Portuguese (Native)',
-      },
+      {name: 'Java (Spring Boot)'},
+      {name: 'Node.js (JS/TS)'},
+      {name: 'Python (FastAPI, Flask)'},
+      {name: 'Elixir'},
+      {name: 'REST APIs'},
+      {name: 'GraphQL'},
     ],
   },
   {
-    name: 'Frontend Development',
+    name: 'Architecture',
     skills: [
-      {
-        name: 'React (JS/TS)',
-      },
-      {
-        name: 'Vue (JS/TS)',
-      },
-      {
-        name: 'Angular',
-      },
+      {name: 'Microservices'},
+      {name: 'Microfrontends'},
+      {name: 'Event-driven systems'},
+      {name: 'Kafka'},
+      {name: 'RabbitMQ'},
+      {name: 'SOLID & Design Patterns'},
+      {name: 'TDD'},
     ],
   },
   {
-    name: 'Backend Development',
+    name: 'Databases',
+    skills: [{name: 'PostgreSQL'}, {name: 'MongoDB'}, {name: 'Redis'}],
+  },
+  {
+    name: 'Cloud & DevOps',
     skills: [
-      {
-        name: 'Java (Springboot)',
-      },
-      {
-        name: 'Node (JS/TS)',
-      },
-      {
-        name: 'Python (FastAPI, Flask)',
-      },
-      {
-        name: 'SQL / NoSQL / PostgreSQL / MongoDB',
-      },
-      {
-        name: 'Postman / Insomnia / Swagger',
-      },
+      {name: 'AWS (SQS, SNS, S3)'},
+      {name: 'IBM Cloud'},
+      {name: 'OpenShift'},
+      {name: 'Docker / Podman'},
+      {name: 'Kubernetes'},
+      {name: 'GitHub Actions'},
+      {name: 'Jenkins'},
+      {name: 'ArgoCD'},
+      {name: 'Rancher'},
     ],
   },
   {
-    name: 'Machine Learning (Python)',
+    name: 'Frontend',
+    skills: [{name: 'React (JS/TS)'}, {name: 'Vue (JS/TS)'}, {name: 'Angular'}],
+  },
+  {
+    name: 'A.I. & Machine Learning',
     skills: [
-      {
-        name: 'Tensorflow, Keras & OpenCV',
-      },
-      {
-        name: 'Pre-trained models & transfer-learning',
-      },
-      {
-        name: 'Object / Face Detection & Classification / Recognition',
-      },
-      {
-        name: 'Naive Bayes, KNN, Decision Trees, DL / CNN, etc.',
-      },
+      {name: 'LLM API integration'},
+      {name: 'TensorFlow & Keras'},
+      {name: 'OpenCV'},
+      {name: 'Computer vision'},
+      {name: 'Transfer learning'},
     ],
   },
   {
-    name: 'Package management',
-    skills: [
-      {
-        name: '[Node]: npm, yarn, pnpm, bun',
-      },
-      {
-        name: '[Python]: poetry',
-      },
-      {
-        name: '[Java]: Maven, Gradle',
-      },
-      {
-        name: '[OS]: brew, apt, choco',
-      },
-    ],
+    name: 'Languages',
+    skills: [{name: 'Portuguese (Native)'}, {name: 'English (C2 Proficient)'}],
   },
   {
-    name: 'Others',
+    name: 'Certifications',
     skills: [
-      {
-        name: 'Algorithms and Data Structures (C/C++)',
-      },
-      {
-        name: 'Docker / Podman & compose',
-      },
-      {
-        name: 'Github Actions (eg. deployment automation)',
-      },
-      {
-        name: 'CI/CD, Jenkins, ArgoCD, Rancher, etc',
-      },
+      {name: "CS50's Introduction to Computer Science"},
+      {name: 'Python 3 Programming Specialization'},
+      {name: 'Python for Everybody Specialization'},
+      {name: 'Launching into Machine Learning'},
+      {name: 'EF SET English Certificate (C2)'},
     ],
   },
 ];
@@ -192,16 +173,25 @@ export const skills: SkillGroup[] = [
  */
 export const portfolioItems: PortfolioItem[] = [
   {
-    title: 'Finances Manager',
+    title: 'EdgeSimPy.WEB',
     description:
-      'A finance manager web app to help you keep track of your expenses. Built with Angular + Java (Springboot) + PostgreSQL.',
+      'A microservices platform for configuring, running, and visualizing Edge Computing simulations, built around the EdgeSimPy simulator.',
+    technologies: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'FastAPI', 'Docker'],
+    url: 'https://github.com/ArielMAJ/EdgeSimPy.WEB.Sys',
+    image: portfolioImageEdgeSimPy,
+  },
+  {
+    title: 'Finances Manager',
+    description: 'A web app to help you keep track of your expenses.',
+    technologies: ['Angular', 'Java', 'Spring Boot', 'PostgreSQL'],
     url: 'https://github.com/ArielMAJ/finances-frontend',
     image: porfolioImageFinancesManager,
   },
   {
     title: 'GitHub User Data Visualization',
     description:
-      'Search and see information about GitHub accounts, such as "what\'s the rate of template repositories does a given person have?". Built with Vue (TS) and FastAPI.',
+      'Search GitHub accounts and explore their data, such as the share of template repositories a user has.',
+    technologies: ['Vue', 'TypeScript', 'FastAPI'],
     url: 'https://github.com/ArielMAJ/github-user-data-visualization',
     image: porfolioImageGitHubVisualization,
   },
@@ -214,9 +204,8 @@ export const education: TimelineItem[] = [
     title: 'Ph.D. in Computer Science',
     content: (
       <p>
-        I find research to be an engaging and meaningful pursuit. Topics such as federated learning, edge computing, and
-        privacy in algorithm design align well with my interests and goals. I’m especially motivated by being able to
-        contribute to areas that intersect technical innovation with real-world impact.
+        Researching <strong>AI-driven distributed decision making</strong>, with interests in edge computing, federated
+        learning, and privacy in algorithm design.
       </p>
     ),
   },
@@ -226,11 +215,8 @@ export const education: TimelineItem[] = [
     title: "Master's in Computer Science",
     content: (
       <p>
-        During my master’s program, I deepened my knowledge of programming and became more involved in applied research.
-        I participated in a range of Machine Learning projects and publications, exploring areas such as{' '}
-        <strong>classification, object detection, and recognition</strong>. Beyond academic work, I consistently
-        invested time in self-study, enrolling in courses across different domains to broaden my understanding and skill
-        set.
+        Applied research in Machine Learning and Computer Vision, with projects and publications covering{' '}
+        <strong>classification, object detection, and recognition</strong>.
       </p>
     ),
   },
@@ -240,15 +226,9 @@ export const education: TimelineItem[] = [
     title: "Bachelor's in Electrical Engineering",
     content: (
       <p>
-        This was the starting point of my journey through Software Engineering. During the first semesters, I was
-        introduced to programming through C and Portugol, followed by exposure to MATLAB, robotics, microcontrollers,
-        electronics, and power systems. Midway through the course, I began learning Python and developed small projects
-        ranging from web scraping to desktop applications and early experiments with Machine Learning. In my final two
-        semesters, I dedicated myself to my Bachelor's Degree Final Project, which involved developing a{' '}
-        <strong>Machine Learning</strong> solution for classifying panoramic dental radiographs. I managed the entire
-        pipeline—from data collection and preprocessing to training and evaluating a{' '}
-        <strong>Convolutional Neural Network</strong> built from scratch. This experience solidified my interest in
-        software development and guided my path forward in the field.
+        Where I started programming, from C and microcontrollers to Python. For my final project I built a{' '}
+        <strong>Convolutional Neural Network</strong> from scratch to classify panoramic dental radiographs, covering
+        the full pipeline from data collection to evaluation.
       </p>
     ),
   },
@@ -256,15 +236,53 @@ export const education: TimelineItem[] = [
 
 export const experience: TimelineItem[] = [
   {
-    date: '2025 - Present',
-    location: 'IBM - São Paulo, Brazil (Remote)',
-    title: 'MidLevel Software Engineer',
+    date: 'Aug 2026 - Present',
+    location: 'Certisign',
+    title: 'Software Engineer',
     content: (
-      <p>
-        As a Software Engineer at IBM, I specialize in developing and maintaining enterprise-grade applications using
-        Java, Spring Boot, Angular, and Node.js. My role involves creating scalable and efficient solutions that meet
-        complex business needs.
-      </p>
+      <ul>
+        <li>
+          Investigate and fix the root causes of incidents, bugs, and performance bottlenecks in a customer-facing
+          system with high-availability and compliance requirements.
+        </li>
+        <li>
+          Cut document search page load <strong>from 120s to under 500ms</strong> by replacing in-memory loads and N+1
+          queries with filtered database queries.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    date: '2024 - Present',
+    location: 'SENAI CIMATEC University - Salvador, Brazil',
+    title: 'Professor',
+    content: (
+      <ul>
+        <li>
+          Teach undergraduate courses in Artificial Intelligence, Web Development, Operations, Cloud, and Security.
+        </li>
+        <li>
+          Guided <strong>more than five student teams</strong> delivering production applications for industry partners
+          such as Ford Motor Company Brasil, from requirements to deployment.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    date: '2025 - Aug 2026',
+    location: 'IBM - São Paulo, Brazil (Remote)',
+    title: 'Software Engineer',
+    content: (
+      <ul>
+        <li>
+          Technical lead for a <strong>7-engineer team</strong>, driving architectural decisions, code review standards,
+          and pair programming.
+        </li>
+        <li>
+          Built event-driven payments and lending services on a platform that originated <strong>R$ 5.6 billion</strong>{' '}
+          in rural credit in 2025, including idempotent REST APIs and backoff-based retry pipelines.
+        </li>
+      </ul>
     ),
   },
   {
@@ -272,42 +290,34 @@ export const experience: TimelineItem[] = [
     location: 'Solfácil - São Paulo, Brazil (Remote)',
     title: 'Software Engineer',
     content: (
-      <div>
-        As a Software Engineer at Solfácil, the first solar fintech in Latin America and the largest ecosystem of solar
-        solutions in Brazil, I focused on building impactful, scalable solutions that enhance efficiency and drive
-        innovation. I’m passionate about developing automation tools that streamline complex processes, often
-        integrating AI-driven approaches to boost productivity. With a strong focus on collaboration and
-        problem-solving, I thrive in Agile environments, where I work closely with cross-functional teams to deliver
-        high-quality results.
-        <br />
-        <br />
-        <p>Technologies I've worked with include: </p>
-        <br />
-        <b>Web Engineering (Back-end)</b>
-        <p>
-          - <strong>Microservices architecture</strong> for scalable systems; <br /> - Diverse{' '}
-          <strong>Web Frameworks</strong>: Python (FastAPI, Flask), Elixir, Node.js;
-          <br />- <strong>Database design</strong>: PostgreSQL; <br />- Docker, Kafka, AWS, ArgoCD, Rancher, etc;
-        </p>
-        <br />
-        <b>Web Engineering (Front-end)</b>
-        <p>
-          - Vue.js (TypeScript) for <strong>dynamic and interactive user interfaces</strong>;
-          <br />- Expertise in designing responsive, high-performance web applications;
-        </p>
-      </div>
+      <ul>
+        <li>
+          Built an AI-driven triage system that routes support tickets to specialized agents, resolving{' '}
+          <strong>~20% of tickets automatically</strong> and speeding up ~40% more.
+        </li>
+        <li>
+          Created self-healing workers for legacy-system failures; combined with the AI automation, they cut manual
+          ticket volume by <strong>~30%</strong>.
+        </li>
+        <li>
+          Automated failed-payment recovery with an idempotent Kafka retry pipeline, recovering{' '}
+          <strong>hundreds of payments per month</strong> without duplicates.
+        </li>
+      </ul>
     ),
   },
   {
     date: '2021 - 2023',
-    location: 'Federal University of Bahia (UFBA) - Bahia, Brazil',
-    title: "Full-time (paid scholarship) Master's Student/Researcher",
+    location: 'Federal University of Bahia (UFBA) - Salvador, Brazil',
+    title: 'A.I. Researcher',
     content: (
-      <p>
-        Projects and publications in <strong>Machine Learning</strong>, spanning classification,{' '}
-        <strong>object detection, recognition</strong>, and more. Teaching assistant in{' '}
-        <strong>Data Structures and Algorithms</strong>.
-      </p>
+      <ul>
+        <li>
+          Developed models, curated datasets, and published research applied to Brazil&apos;s public health and public
+          transportation systems.
+        </li>
+        <li>Mentored peers and worked as a teaching assistant.</li>
+      </ul>
     ),
   },
 ];
@@ -330,6 +340,8 @@ export const testimonial: TestimonialSection = {
  * Contact section
  */
 
+export const contactEmail = 'almeidajr.ariel@gmail.com';
+
 export const contact: ContactSection = {
   headerText: 'Get in touch!',
   description:
@@ -337,8 +349,13 @@ export const contact: ContactSection = {
   items: [
     {
       type: ContactType.Email,
-      text: 'almeidajr.ariel@gmail.com',
-      href: 'mailto:almeidajr.ariel@gmail.com',
+      text: contactEmail,
+      href: `mailto:${contactEmail}`,
+    },
+    {
+      type: ContactType.LinkedIn,
+      text: 'ariel-menezes',
+      href: 'https://www.linkedin.com/in/ariel-menezes/',
     },
     {
       type: ContactType.Instagram,
@@ -347,7 +364,7 @@ export const contact: ContactSection = {
     },
     {
       type: ContactType.Github,
-      text: 'Ariel Menezes',
+      text: 'ArielMAJ',
       href: 'https://github.com/ArielMAJ',
     },
   ],

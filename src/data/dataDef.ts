@@ -79,6 +79,7 @@ export interface SkillGroup {
 export interface PortfolioItem {
   title: string;
   description: string;
+  technologies: string[];
   url: string;
   image: string | StaticImageData;
 }
