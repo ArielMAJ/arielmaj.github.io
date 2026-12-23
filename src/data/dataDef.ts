@@ -85,6 +85,17 @@ export interface PortfolioItem {
 }
 
 /**
+ * Publications section
+ */
+export interface Publication {
+  title: string;
+  venue: string;
+  year: number;
+  summary: string;
+  url?: string;
+}
+
+/**
  * Resume section
  */
 export interface TimelineItem {

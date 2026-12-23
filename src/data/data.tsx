@@ -16,6 +16,7 @@ import {
   Hero,
   HomepageMeta,
   PortfolioItem,
+  Publication,
   SkillGroup,
   Social,
   TestimonialSection,
@@ -28,7 +29,7 @@ import {
 export const homePageMeta: HomepageMeta = {
   title: 'Ariel Menezes | Software Engineer',
   description:
-    'Software Engineer with over five years of experience in backend and distributed systems for banking and fintech. Ph.D. student in Computer Science at UFBA and professor at SENAI CIMATEC.',
+    'Software Engineer and AI researcher with over five years of experience, building backend systems and AI agents for banking and fintech. Ph.D. student at UFBA and professor at SENAI CIMATEC.',
 };
 
 export const siteUrl = 'https://ariel.artadevs.tech';
@@ -41,6 +42,7 @@ export const SectionId = {
   About: 'about',
   Contact: 'contact',
   Portfolio: 'portfolio',
+  Publications: 'publications',
   Resume: 'resume',
   Skills: 'skills',
   Stats: 'stats',
@@ -58,10 +60,11 @@ export const heroData: Hero = {
   description: (
     <>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        <strong className="text-stone-100">Software Engineer</strong> with over five years of experience building
-        customer-facing products and scalable backend systems in <strong className="text-stone-100">banking</strong> and{' '}
-        <strong className="text-stone-100">fintech</strong>. I also teach undergraduate Computing courses and research
-        AI-driven distributed decision making as a Computer Science Ph.D. student.
+        <strong className="text-stone-100">Software Engineer</strong> and AI researcher with over five years of
+        experience, taking <strong className="text-stone-100">AI agents</strong> and{' '}
+        <strong className="text-stone-100">backend systems</strong> from requirements to production in banking and
+        fintech. I also teach Computing at university and research multi-agent systems as a Computer Science Ph.D.
+        student.
       </p>
     </>
   ),
@@ -84,10 +87,10 @@ export const heroData: Hero = {
  */
 export const aboutData: About = {
   profileImageSrc: profilepic,
-  description: `I work across the full stack with a strong focus on backend architecture, distributed systems, and cloud infrastructure. Alongside delivery, I often act as a technical reference: mentoring peers, reviewing code, and contributing to architectural decisions. I care about maintainable code, reliable systems, and teams that grow together.`,
+  description: `I build backend and AI systems that solve everyday business problems. At a fintech, I built an agentic system that resolves about 20% of support tickets on its own. At IBM, I worked as a consultant for a major Brazilian bank and technically led a team of seven engineers. I like joining a problem early, talking to the people who have it, and staying with the solution until it runs reliably in production.`,
   aboutItems: [
     {label: 'Nationality', text: 'Brazilian', Icon: FlagIcon},
-    {label: 'Interests', text: 'Distributed systems, backend architecture, applied A.I.', Icon: SparklesIcon},
+    {label: 'Interests', text: 'AI agents, distributed systems, backend architecture', Icon: SparklesIcon},
     {label: 'Study', text: 'Ph.D. in Computer Science, UFBA', Icon: AcademicCapIcon},
     {label: 'Employment', text: 'Certisign, SENAI CIMATEC', Icon: BuildingOffice2Icon},
   ],
@@ -98,11 +101,23 @@ export const aboutData: About = {
  */
 export const skills: SkillGroup[] = [
   {
+    name: 'AI & Machine Learning',
+    skills: [
+      {name: 'AI agents'},
+      {name: 'LLM API integration'},
+      {name: 'Agentic workflows'},
+      {name: 'Multi-agent systems'},
+      {name: 'Computer vision'},
+      {name: 'TensorFlow & Keras'},
+      {name: 'OpenCV'},
+    ],
+  },
+  {
     name: 'Backend',
     skills: [
+      {name: 'Python (FastAPI, Flask)'},
       {name: 'Java (Spring Boot)'},
       {name: 'Node.js (JS/TS)'},
-      {name: 'Python (FastAPI, Flask)'},
       {name: 'Elixir'},
       {name: 'REST APIs'},
       {name: 'GraphQL'},
@@ -128,6 +143,7 @@ export const skills: SkillGroup[] = [
     name: 'Cloud & DevOps',
     skills: [
       {name: 'AWS (SQS, SNS, S3)'},
+      {name: 'Google Cloud (GCP)'},
       {name: 'IBM Cloud'},
       {name: 'OpenShift'},
       {name: 'Docker / Podman'},
@@ -141,16 +157,6 @@ export const skills: SkillGroup[] = [
   {
     name: 'Frontend',
     skills: [{name: 'React (JS/TS)'}, {name: 'Vue (JS/TS)'}, {name: 'Angular'}],
-  },
-  {
-    name: 'A.I. & Machine Learning',
-    skills: [
-      {name: 'LLM API integration'},
-      {name: 'TensorFlow & Keras'},
-      {name: 'OpenCV'},
-      {name: 'Computer vision'},
-      {name: 'Transfer learning'},
-    ],
   },
   {
     name: 'Languages',
@@ -197,15 +203,43 @@ export const portfolioItems: PortfolioItem[] = [
   },
 ];
 
+/**
+ * Publications section
+ */
+export const publications: Publication[] = [
+  {
+    title: 'IGNIS: A Multi-Agent Orchestration Strategy for Latency-Sensitive Smart City Applications',
+    venue: 'IEEE International Smart Cities Conference (ISC2)',
+    year: 2026,
+    summary:
+      'Autonomous agents cooperate to decide where services run at the network edge, cutting average latency by up to 8.7x against the compared strategies in cloud-enabled simulations.',
+  },
+  {
+    title:
+      'Enhancing diagnostic accuracy of multiple myeloma through ML-driven analysis of hematological slides: new dataset and identification model to support hematologists',
+    venue: 'Scientific Reports',
+    year: 2024,
+    summary: 'A new image dataset and a deep learning model that support the diagnosis of multiple myeloma.',
+    url: 'https://doi.org/10.1038/s41598-024-61420-9',
+  },
+  {
+    title: 'Ethics of AI: Do the Face Detection Models Act with Prejudice?',
+    venue: 'Brazilian Conference on Intelligent Systems (BRACIS)',
+    year: 2021,
+    summary: 'A study of racial bias in face detection models and the risks of deploying them.',
+    url: 'https://doi.org/10.1007/978-3-030-91699-2_7',
+  },
+];
+
 export const education: TimelineItem[] = [
   {
-    date: '2024 - 2027',
+    date: '2024 - Present',
     location: 'Federal University of Bahia (UFBA)',
     title: 'Ph.D. in Computer Science',
     content: (
       <p>
-        Researching <strong>AI-driven distributed decision making</strong>, with interests in edge computing, federated
-        learning, and privacy in algorithm design.
+        Researching <strong>multi-agent systems</strong> for distributed decision making, with a focus on placing and
+        migrating services in edge computing environments.
       </p>
     ),
   },
@@ -275,7 +309,11 @@ export const experience: TimelineItem[] = [
     content: (
       <ul>
         <li>
-          Technical lead for a <strong>7-engineer team</strong>, driving architectural decisions, code review standards,
+          Consultant for a <strong>major Brazilian bank</strong>, shaping solutions with architects and product teams
+          and building them with Java, Node.js, and React on AWS and OpenShift.
+        </li>
+        <li>
+          Technically led a <strong>7-engineer team</strong>, driving architectural decisions, code review standards,
           and pair programming.
         </li>
         <li>
@@ -292,8 +330,9 @@ export const experience: TimelineItem[] = [
     content: (
       <ul>
         <li>
-          Built an AI-driven triage system that routes support tickets to specialized agents, resolving{' '}
-          <strong>~20% of tickets automatically</strong> and speeding up ~40% more.
+          Built an agentic AI system that routes support tickets to specialized agents, which resolve them, diagnose the
+          root cause, or answer from live data. It resolves <strong>~20% of tickets automatically</strong> and speeds up
+          ~40% more.
         </li>
         <li>
           Created self-healing workers for legacy-system failures; combined with the AI automation, they cut manual
@@ -309,12 +348,16 @@ export const experience: TimelineItem[] = [
   {
     date: '2021 - 2023',
     location: 'Federal University of Bahia (UFBA) - Salvador, Brazil',
-    title: 'A.I. Researcher',
+    title: 'AI Researcher (full-time)',
     content: (
       <ul>
         <li>
-          Developed models, curated datasets, and published research applied to Brazil&apos;s public health and public
-          transportation systems.
+          Built datasets and trained and deployed <strong>computer vision models</strong> for public health and public
+          transportation in Brazil.
+        </li>
+        <li>
+          Co-authored a deep learning model and dataset supporting multiple myeloma diagnosis, published in{' '}
+          <strong>Scientific Reports</strong>.
         </li>
         <li>Mentored peers and worked as a teaching assistant.</li>
       </ul>
