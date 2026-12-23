@@ -1,0 +1,116 @@
+import {Dialog} from '@headlessui/react';
+import {ArrowTopRightOnSquareIcon, XMarkIcon} from '@heroicons/react/24/outline';
+import classNames from 'classnames';
+import Image from 'next/image';
+import {FC, memo, useCallback, useLayoutEffect, useRef, useState} from 'react';
+
+import {PortfolioItem} from '../../data/dataDef';
+import GithubIcon from '../Icon/GithubIcon';
+
+const ANIMATION_MS = 500;
+
+const actionClass =
+  'flex shrink-0 items-center gap-x-1.5 rounded-md p-2 text-sm font-medium text-neutral-200 hover:bg-neutral-700 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500';
+
+const toFrame = ({top, left, width, height}: DOMRect): Keyframe => ({
+  height: `${height}px`,
+  left: `${left}px`,
+  top: `${top}px`,
+  width: `${width}px`,
+});
+
+const getDuration = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ANIMATION_MS);
+
+/**
+ * The clicked card grows to fill the screen and loads the app in an iframe, then shrinks back into place on close.
+ */
+const ProjectDialog: FC<{item: PortfolioItem; origin: HTMLElement; onClose: () => void}> = memo(
+  ({item: {title, appUrl, repoUrl, image}, origin, onClose}) => {
+    const panelRef = useRef<HTMLDivElement>(null);
+    const closingRef = useRef(false);
+    const [closing, setClosing] = useState(false);
+    const [loaded, setLoaded] = useState(false);
+    const handleLoad = useCallback(() => setLoaded(true), []);
+
+    useLayoutEffect(() => {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const animation = panel.animate(
+        [toFrame(origin.getBoundingClientRect()), toFrame(panel.getBoundingClientRect())],
+        {
+          duration: getDuration(),
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        },
+      );
+      return () => animation.cancel();
+    }, [origin]);
+
+    const handleClose = useCallback(() => {
+      const panel = panelRef.current;
+      if (!panel || closingRef.current) return;
+      closingRef.current = true;
+      setClosing(true);
+      const animation = panel.animate(
+        [toFrame(panel.getBoundingClientRect()), toFrame(origin.getBoundingClientRect())],
+        {
+          duration: getDuration(),
+          easing: 'ease-in-out',
+          fill: 'forwards',
+        },
+      );
+      animation.onfinish = onClose;
+    }, [onClose, origin]);
+
+    return (
+      <Dialog className="relative z-[60]" onClose={handleClose} open>
+        <div
+          aria-hidden="true"
+          className={classNames(
+            'fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-500',
+            closing ? 'opacity-0' : 'opacity-100',
+          )}
+        />
+        <Dialog.Panel
+          className="fixed left-[1vw] top-[1vh] flex h-[98vh] w-[98vw] flex-col overflow-hidden rounded-2xl bg-neutral-900 shadow-2xl ring-1 ring-white/10 supports-[height:1dvh]:top-[1dvh] supports-[height:1dvh]:h-[98dvh]"
+          ref={panelRef}>
+          <div className="flex items-center gap-x-1 border-b border-white/10 py-2 pl-4 pr-2">
+            <Dialog.Title className="min-w-0 flex-1 truncate font-bold text-white">{title}</Dialog.Title>
+            <a className={actionClass} href={repoUrl} rel="noopener noreferrer" target="_blank">
+              <span className="sr-only md:not-sr-only">Source code</span>
+              <GithubIcon className="h-5 w-5" />
+            </a>
+            <a className={actionClass} href={appUrl} rel="noopener noreferrer" target="_blank">
+              <span className="sr-only md:not-sr-only">Open in new tab</span>
+              <ArrowTopRightOnSquareIcon aria-hidden="true" className="h-5 w-5" />
+            </a>
+            <button aria-label="Close" className={actionClass} onClick={handleClose} type="button">
+              <XMarkIcon aria-hidden="true" className="h-6 w-6" />
+            </button>
+          </div>
+          <div className="relative flex-1 overflow-hidden">
+            <Image alt="" className="absolute inset-0 h-full w-full object-cover object-top" src={image} />
+            {!loaded && (
+              <p
+                className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-neutral-900/90 px-4 py-2 text-sm font-medium text-white"
+                role="status">
+                Loading app...
+              </p>
+            )}
+            <iframe
+              className={classNames(
+                'absolute inset-0 h-full w-full border-0 transition-opacity duration-300',
+                loaded && !closing ? 'bg-white opacity-100' : 'opacity-0',
+              )}
+              onLoad={handleLoad}
+              src={appUrl}
+              title={title}
+            />
+          </div>
+        </Dialog.Panel>
+      </Dialog>
+    );
+  },
+);
+
+ProjectDialog.displayName = 'ProjectDialog';
+export default ProjectDialog;

@@ -70,6 +70,7 @@ export interface Skill {
 
 export interface SkillGroup {
   name: string;
+  Icon: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
   skills: Skill[];
 }
 
@@ -80,7 +81,8 @@ export interface PortfolioItem {
   title: string;
   description: string;
   technologies: string[];
-  url: string;
+  appUrl: string;
+  repoUrl: string;
   image: string | StaticImageData;
 }
 
@@ -92,6 +94,8 @@ export interface Publication {
   venue: string;
   year: number;
   summary: string;
+  topics: string[];
+  Icon: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
   url?: string;
 }
 

@@ -1,4 +1,20 @@
-import {AcademicCapIcon, BuildingOffice2Icon, FlagIcon, SparklesIcon} from '@heroicons/react/24/outline';
+import {
+  AcademicCapIcon,
+  BeakerIcon,
+  BuildingOffice2Icon,
+  CircleStackIcon,
+  CloudIcon,
+  CpuChipIcon,
+  CubeTransparentIcon,
+  FlagIcon,
+  LanguageIcon,
+  ScaleIcon,
+  ServerStackIcon,
+  ShareIcon,
+  SparklesIcon,
+  TrophyIcon,
+  WindowIcon,
+} from '@heroicons/react/24/outline';
 
 import GithubIcon from '../components/Icon/GithubIcon';
 import InstagramIcon from '../components/Icon/InstagramIcon';
@@ -102,6 +118,7 @@ export const aboutData: About = {
 export const skills: SkillGroup[] = [
   {
     name: 'AI & Machine Learning',
+    Icon: CpuChipIcon,
     skills: [
       {name: 'AI agents'},
       {name: 'LLM API integration'},
@@ -114,6 +131,7 @@ export const skills: SkillGroup[] = [
   },
   {
     name: 'Backend',
+    Icon: ServerStackIcon,
     skills: [
       {name: 'Python (FastAPI, Flask)'},
       {name: 'Java (Spring Boot)'},
@@ -125,6 +143,7 @@ export const skills: SkillGroup[] = [
   },
   {
     name: 'Architecture',
+    Icon: CubeTransparentIcon,
     skills: [
       {name: 'Microservices'},
       {name: 'Microfrontends'},
@@ -137,10 +156,12 @@ export const skills: SkillGroup[] = [
   },
   {
     name: 'Databases',
+    Icon: CircleStackIcon,
     skills: [{name: 'PostgreSQL'}, {name: 'MongoDB'}, {name: 'Redis'}],
   },
   {
     name: 'Cloud & DevOps',
+    Icon: CloudIcon,
     skills: [
       {name: 'AWS (SQS, SNS, S3)'},
       {name: 'Google Cloud (GCP)'},
@@ -156,14 +177,17 @@ export const skills: SkillGroup[] = [
   },
   {
     name: 'Frontend',
+    Icon: WindowIcon,
     skills: [{name: 'React (JS/TS)'}, {name: 'Vue (JS/TS)'}, {name: 'Angular'}],
   },
   {
     name: 'Languages',
+    Icon: LanguageIcon,
     skills: [{name: 'Portuguese (Native)'}, {name: 'English (C2 Proficient)'}],
   },
   {
     name: 'Certifications',
+    Icon: TrophyIcon,
     skills: [
       {name: "CS50's Introduction to Computer Science"},
       {name: 'Python 3 Programming Specialization'},
@@ -183,14 +207,16 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       'A microservices platform for configuring, running, and visualizing Edge Computing simulations, built around the EdgeSimPy simulator.',
     technologies: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'FastAPI', 'Docker'],
-    url: 'https://github.com/ArielMAJ/EdgeSimPy.WEB.Sys',
+    appUrl: 'https://interface.edgesimpy.artadevs.tech',
+    repoUrl: 'https://github.com/ArielMAJ/EdgeSimPy.WEB.Sys',
     image: portfolioImageEdgeSimPy,
   },
   {
     title: 'Finances Manager',
     description: 'A web app to help you keep track of your expenses.',
     technologies: ['Angular', 'Java', 'Spring Boot', 'PostgreSQL'],
-    url: 'https://github.com/ArielMAJ/finances-frontend',
+    appUrl: 'https://front.finances.artadevs.tech',
+    repoUrl: 'https://github.com/ArielMAJ/finances-frontend',
     image: porfolioImageFinancesManager,
   },
   {
@@ -198,7 +224,8 @@ export const portfolioItems: PortfolioItem[] = [
     description:
       'Search GitHub accounts and explore their data, such as the share of template repositories a user has.',
     technologies: ['Vue', 'TypeScript', 'FastAPI'],
-    url: 'https://github.com/ArielMAJ/github-user-data-visualization',
+    appUrl: 'https://gh-viz.artadevs.tech',
+    repoUrl: 'https://github.com/ArielMAJ/github-user-data-visualization',
     image: porfolioImageGitHubVisualization,
   },
 ];
@@ -211,6 +238,8 @@ export const publications: Publication[] = [
     title: 'IGNIS: A Multi-Agent Orchestration Strategy for Latency-Sensitive Smart City Applications',
     venue: 'IEEE International Smart Cities Conference (ISC2)',
     year: 2026,
+    topics: ['Multi-agent systems', 'Edge computing', 'Smart cities'],
+    Icon: ShareIcon,
     summary:
       'Autonomous agents cooperate to decide where services run at the network edge, cutting average latency by up to 8.7x against the compared strategies in cloud-enabled simulations.',
   },
@@ -219,6 +248,8 @@ export const publications: Publication[] = [
       'Enhancing diagnostic accuracy of multiple myeloma through ML-driven analysis of hematological slides: new dataset and identification model to support hematologists',
     venue: 'Scientific Reports',
     year: 2024,
+    topics: ['Deep learning', 'Healthcare', 'New dataset'],
+    Icon: BeakerIcon,
     summary: 'A new image dataset and a deep learning model that support the diagnosis of multiple myeloma.',
     url: 'https://doi.org/10.1038/s41598-024-61420-9',
   },
@@ -226,6 +257,8 @@ export const publications: Publication[] = [
     title: 'Ethics of AI: Do the Face Detection Models Act with Prejudice?',
     venue: 'Brazilian Conference on Intelligent Systems (BRACIS)',
     year: 2021,
+    topics: ['AI ethics', 'Computer vision', 'Fairness'],
+    Icon: ScaleIcon,
     summary: 'A study of racial bias in face detection models and the risks of deploying them.',
     url: 'https://doi.org/10.1007/978-3-030-91699-2_7',
   },
