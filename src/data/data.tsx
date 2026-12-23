@@ -157,7 +157,14 @@ export const skills: SkillGroup[] = [
   {
     name: 'Databases',
     Icon: CircleStackIcon,
-    skills: [{name: 'PostgreSQL'}, {name: 'MongoDB'}, {name: 'Redis'}, {name: 'MySQL'}, {name: 'SQLite'}],
+    skills: [
+      {name: 'PostgreSQL'},
+      {name: 'MongoDB'},
+      {name: 'Redis'},
+      {name: 'MySQL'},
+      {name: 'SQL Server'},
+      {name: 'DynamoDB'},
+    ],
   },
   {
     name: 'Cloud & DevOps',
