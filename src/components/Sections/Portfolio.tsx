@@ -1,4 +1,4 @@
-import {PlayIcon} from '@heroicons/react/24/outline';
+import {ArrowTopRightOnSquareIcon, PlayIcon} from '@heroicons/react/24/outline';
 import Image from 'next/image';
 import {FC, memo, MouseEvent, useCallback, useRef, useState} from 'react';
 
@@ -36,19 +36,19 @@ Portfolio.displayName = 'Portfolio';
 export default Portfolio;
 
 const ProjectCard: FC<{item: PortfolioItem; onOpen: (project: OpenProject) => void}> = memo(({item, onOpen}) => {
-  const {appUrl, repoUrl, title, description, technologies, image} = item;
+  const {appUrl, opensInNewTab = false, repoUrl, title, description, technologies, image} = item;
 
   const cardRef = useRef<HTMLElement>(null);
 
   const handleClick = useCallback(
     (event: MouseEvent) => {
       // Keep "open in new tab" shortcuts working
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (opensInNewTab || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (!cardRef.current) return;
       event.preventDefault();
       onOpen({item, origin: cardRef.current});
     },
-    [item, onOpen],
+    [item, onOpen, opensInNewTab],
   );
 
   return (
@@ -66,17 +66,19 @@ const ProjectCard: FC<{item: PortfolioItem; onOpen: (project: OpenProject) => vo
         <span
           aria-hidden="true"
           className="absolute bottom-3 right-3 flex items-center gap-x-1.5 rounded-full bg-neutral-900/90 px-3 py-1.5 text-xs font-medium text-white transition-colors group-hover:bg-orange-700">
-          <PlayIcon className="h-4 w-4" />
+          {opensInNewTab ? <ArrowTopRightOnSquareIcon className="h-4 w-4" /> : <PlayIcon className="h-4 w-4" />}
           Open app
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-y-3 p-5">
         <h3 className="font-bold text-white group-hover:text-orange-500">
           <a
-            aria-haspopup="dialog"
+            aria-haspopup={opensInNewTab ? undefined : 'dialog'}
             className="after:absolute after:inset-0 focus:outline-none"
             href={appUrl}
-            onClick={handleClick}>
+            onClick={handleClick}
+            rel="noopener noreferrer"
+            target={opensInNewTab ? '_blank' : undefined}>
             {title}
           </a>
         </h3>
