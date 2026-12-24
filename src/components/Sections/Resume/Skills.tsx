@@ -1,92 +1,22 @@
-import {ArrowPathIcon, CheckBadgeIcon} from '@heroicons/react/24/outline';
+import {CheckBadgeIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
-import {FC, memo, PointerEvent, useCallback, useState} from 'react';
+import {FC, memo} from 'react';
 
-import {SkillAccent, SkillGroup as SkillGroupType} from '../../../data/dataDef';
+import {SkillGroup as SkillGroupType} from '../../../data/dataDef';
+import {accents} from '../../accents';
+import FlipCard from '../../FlipCard';
 
 const PREVIEW_SIZE = 3;
 
-const faceClass =
-  'relative col-start-1 row-start-1 flex flex-col overflow-hidden rounded-2xl p-5 text-white shadow-md backface-hidden transition-shadow duration-300 group-hover:shadow-xl';
-
-const accents: Record<SkillAccent, {back: string; glow: string; icon: string; text: string}> = {
-  emerald: {
-    back: 'from-emerald-700 via-emerald-800 to-teal-950',
-    glow: 'bg-emerald-500/25',
-    icon: 'bg-emerald-500/15 text-emerald-300 ring-emerald-400/40',
-    text: 'text-emerald-300',
-  },
-  orange: {
-    back: 'from-orange-700 via-orange-800 to-rose-950',
-    glow: 'bg-orange-500/25',
-    icon: 'bg-orange-500/15 text-orange-300 ring-orange-400/40',
-    text: 'text-orange-300',
-  },
-  sky: {
-    back: 'from-sky-700 via-sky-800 to-indigo-950',
-    glow: 'bg-sky-500/25',
-    icon: 'bg-sky-500/15 text-sky-300 ring-sky-400/40',
-    text: 'text-sky-300',
-  },
-  violet: {
-    back: 'from-violet-700 via-violet-800 to-purple-950',
-    glow: 'bg-violet-500/25',
-    icon: 'bg-violet-500/15 text-violet-300 ring-violet-400/40',
-    text: 'text-violet-300',
-  },
-};
-
-/**
- * Flips on hover (mouse) and on click, tap or keyboard. The outer element listens for the pointer and never moves;
- * only its child rotates. If the rotating element itself listened, it would leave the cursor halfway and flicker.
- */
 export const SkillGroup: FC<{skillGroup: SkillGroupType}> = memo(
   ({skillGroup: {name, skills, highlight, accent, Icon}}) => {
-    const [hovered, setHovered] = useState(false);
-    const [pinned, setPinned] = useState(false);
-    const flipped = hovered || pinned;
     const remaining = skills.length - PREVIEW_SIZE;
     const colors = accents[accent];
 
-    const handleEnter = useCallback((event: PointerEvent) => {
-      if (event.pointerType === 'mouse') setHovered(true);
-    }, []);
-    const handleLeave = useCallback(() => setHovered(false), []);
-    const handleClick = useCallback(() => setPinned(current => !current), []);
-
     return (
-      <div
-        className="group relative grid perspective-distant"
-        onPointerEnter={handleEnter}
-        onPointerLeave={handleLeave}>
-        <div
-          className={classNames(
-            'grid transition-transform duration-700 ease-[cubic-bezier(0.34,1.3,0.64,1)] transform-3d motion-reduce:transition-none',
-            {'transform-[rotateY(180deg)]': flipped},
-          )}>
-          <div className={classNames(faceClass, 'bg-linear-to-br from-neutral-800 to-neutral-950')}>
-            <span
-              aria-hidden="true"
-              className={classNames('absolute -top-12 -right-12 h-40 w-40 rounded-full blur-3xl', colors.glow)}
-            />
-            <div className="relative flex items-start justify-between">
-              <span className={classNames('rounded-xl p-2.5 ring-1', colors.icon)}>
-                <Icon aria-hidden="true" className="h-7 w-7" />
-              </span>
-              <ArrowPathIcon aria-hidden="true" className="h-4 w-4 text-neutral-400" />
-            </div>
-            <h3 className="relative mt-auto pt-6 text-xl font-bold">{name}</h3>
-            <p aria-hidden="true" className="relative pt-1 text-sm text-neutral-300">
-              {skills
-                .slice(0, PREVIEW_SIZE)
-                .map(skill => skill.name)
-                .join(', ')}
-              {remaining > 0 && (
-                <span className={classNames('font-medium whitespace-nowrap', colors.text)}> +{remaining} more</span>
-              )}
-            </p>
-          </div>
-          <div className={classNames(faceClass, 'transform-[rotateY(180deg)] bg-linear-to-br', colors.back)}>
+      <FlipCard
+        back={flipped => (
+          <>
             <Icon
               aria-hidden="true"
               className={classNames(
@@ -115,16 +45,36 @@ export const SkillGroup: FC<{skillGroup: SkillGroupType}> = memo(
               <CheckBadgeIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
               {highlight}
             </p>
-          </div>
-        </div>
-        <button
-          aria-label={`Flip ${name} card`}
-          aria-pressed={pinned}
-          className="absolute inset-0 rounded-2xl focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
-          onClick={handleClick}
-          type="button"
-        />
-      </div>
+          </>
+        )}
+        backClassName={classNames('bg-linear-to-br p-5 text-white', colors.back)}
+        front={
+          <>
+            <span
+              aria-hidden="true"
+              className={classNames(
+                'absolute -top-44 -right-44 h-[26rem] w-[26rem] bg-radial to-transparent to-70%',
+                colors.glow,
+              )}
+            />
+            <span className={classNames('relative w-max rounded-xl p-2.5 ring-1', colors.icon)}>
+              <Icon aria-hidden="true" className="h-7 w-7" />
+            </span>
+            <h3 className="relative mt-auto pt-6 text-xl font-bold">{name}</h3>
+            <p aria-hidden="true" className="relative pt-1 text-sm text-neutral-300">
+              {skills
+                .slice(0, PREVIEW_SIZE)
+                .map(skill => skill.name)
+                .join(', ')}
+              {remaining > 0 && (
+                <span className={classNames('font-medium whitespace-nowrap', colors.text)}> +{remaining} more</span>
+              )}
+            </p>
+          </>
+        }
+        frontClassName="bg-linear-to-br from-neutral-800 to-neutral-950 p-5 text-white"
+        label={name}
+      />
     );
   },
 );

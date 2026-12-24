@@ -4,7 +4,7 @@ import {RefObject, useEffect, useLayoutEffect} from 'react';
  * Opens a native <dialog> as a modal while the component is mounted. The browser keeps the focus inside it and handles
  * the Escape key. The page behind stops scrolling, but stays exactly where it is.
  */
-export const useModalDialog = (dialogRef: RefObject<HTMLDialogElement | null>, lockScroll: boolean) => {
+export const useModalDialog = (dialogRef: RefObject<HTMLDialogElement | null>) => {
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -15,7 +15,6 @@ export const useModalDialog = (dialogRef: RefObject<HTMLDialogElement | null>, l
   }, [dialogRef]);
 
   useEffect(() => {
-    if (!lockScroll) return;
     const {style, clientWidth} = document.documentElement;
     const {overflow, paddingRight} = style;
     // Fill the space of the scrollbar, so the page doesn't move sideways
@@ -25,5 +24,5 @@ export const useModalDialog = (dialogRef: RefObject<HTMLDialogElement | null>, l
       style.overflow = overflow;
       style.paddingRight = paddingRight;
     };
-  }, [lockScroll]);
+  }, []);
 };

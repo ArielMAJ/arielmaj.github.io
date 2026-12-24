@@ -30,7 +30,7 @@ const ProjectDialog: FC<{item: PortfolioItem; origin: HTMLElement; onClose: () =
     const closingRef = useRef(false);
     const [closing, setClosing] = useState(false);
     const [loaded, setLoaded] = useState(false);
-    useModalDialog(dialogRef, true);
+    useModalDialog(dialogRef);
 
     const handleLoad = useCallback(() => setLoaded(true), []);
 

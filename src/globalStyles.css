@@ -3,37 +3,6 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
-@theme {
-  --animate-fade-in: fade-in 250ms ease-out;
-  --animate-fade-out: fade-out 250ms ease-in forwards;
-  --animate-slide-in: slide-in 250ms ease-out;
-  --animate-slide-out: slide-out 250ms ease-in forwards;
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @keyframes fade-out {
-    to {
-      opacity: 0;
-    }
-  }
-
-  @keyframes slide-in {
-    from {
-      transform: translateX(-100%);
-    }
-  }
-
-  @keyframes slide-out {
-    to {
-      transform: translateX(-100%);
-    }
-  }
-}
-
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still

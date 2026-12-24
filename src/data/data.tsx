@@ -259,30 +259,75 @@ export const portfolioItems: PortfolioItem[] = [
 export const publications: Publication[] = [
   {
     title: 'IGNIS: A Multi-Agent Orchestration Strategy for Latency-Sensitive Smart City Applications',
-    venue: 'IEEE International Smart Cities Conference (ISC2)',
+    shortTitle: 'IGNIS',
+    authors: [
+      {name: 'T. Sales'},
+      {name: 'A. Menezes', me: true},
+      {name: 'L. Moreira'},
+      {name: 'R. Moreira'},
+      {name: 'M. L. M. Peixoto'},
+    ],
+    venue: 'IEEE ISC2',
     year: 2026,
-    topics: ['Multi-agent systems', 'Edge computing', 'Smart cities'],
-    Icon: ShareIcon,
     summary:
-      'Autonomous agents cooperate to decide where services run at the network edge, cutting average latency by up to 8.7x against the compared strategies in cloud-enabled simulations.',
+      'Applications that need fast answers struggle with distant clouds. IGNIS is a decentralized system of autonomous agents that cooperate to decide where each service runs at the network edge, and when it should move.',
+    result: {
+      value: '8.7x',
+      label: 'lower average latency',
+      text: 'The best case in simulations with the cloud available. IGNIS also broke fewer response-time limits than Thea and Tetris, the two strategies it was compared with.',
+    },
+    topics: ['Multi-agent systems', 'Edge computing', 'Smart cities'],
+    accent: 'orange',
+    Icon: ShareIcon,
   },
   {
     title:
       'Enhancing diagnostic accuracy of multiple myeloma through ML-driven analysis of hematological slides: new dataset and identification model to support hematologists',
+    shortTitle: 'Multiple myeloma diagnosis',
+    authors: [
+      {name: 'C. L. B. Andrade'},
+      {name: 'M. V. Ferreira'},
+      {name: 'B. M. Alencar'},
+      {name: 'A. M. A. Junior', me: true},
+      {name: 'et al.'},
+    ],
     venue: 'Scientific Reports',
     year: 2024,
+    summary:
+      'Multiple myeloma is a blood cancer that specialists look for in images of bone marrow. We built a dataset labeled by cell and a deep learning model that finds the plasma cells for them.',
+    result: {
+      value: '3,822',
+      label: 'labeled cells in 512 images',
+      text: 'The new dataset was used to train a YOLOv7 model, which reached an average F1 score of 0.81 in 10-fold cross-validation.',
+    },
     topics: ['Deep learning', 'Healthcare', 'New dataset'],
+    accent: 'emerald',
     Icon: BeakerIcon,
-    summary: 'A new image dataset and a deep learning model that support the diagnosis of multiple myeloma.',
     url: 'https://doi.org/10.1038/s41598-024-61420-9',
   },
   {
     title: 'Ethics of AI: Do the Face Detection Models Act with Prejudice?',
-    venue: 'Brazilian Conference on Intelligent Systems (BRACIS)',
+    shortTitle: 'Ethics of AI',
+    authors: [
+      {name: 'M. V. Ferreira'},
+      {name: 'A. Almeida', me: true},
+      {name: 'J. P. Canario'},
+      {name: 'M. Souza'},
+      {name: 'T. Nogueira'},
+      {name: 'R. Rios'},
+    ],
+    venue: 'BRACIS',
     year: 2021,
+    summary:
+      'We tested whether face detection models fail more often for some groups of people, using images from a real system that prevents fraud on public transportation in Salvador, Brazil.',
+    result: {
+      value: '3 of 3',
+      label: 'models failed more for Black people',
+      text: 'YOLO, MTCNN, and ResNet all had significantly higher error rates for Black passengers than for white passengers, which shows the risk of deploying them without checks.',
+    },
     topics: ['AI ethics', 'Computer vision', 'Fairness'],
+    accent: 'violet',
     Icon: ScaleIcon,
-    summary: 'A study of racial bias in face detection models and the risks of deploying them.',
     url: 'https://doi.org/10.1007/978-3-030-91699-2_7',
   },
 ];

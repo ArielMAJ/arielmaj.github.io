@@ -68,11 +68,11 @@ export interface Skill {
   max?: number;
 }
 
-export type SkillAccent = 'emerald' | 'orange' | 'sky' | 'violet';
+export type Accent = 'emerald' | 'orange' | 'sky' | 'violet';
 
 export interface SkillGroup {
   name: string;
-  accent: SkillAccent;
+  accent: Accent;
   /** A result or fact that backs the skills up, shown on the back of the card */
   highlight: string;
   Icon: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
@@ -94,12 +94,22 @@ export interface PortfolioItem {
 /**
  * Publications section
  */
+export interface PublicationAuthor {
+  name: string;
+  me?: boolean;
+}
+
 export interface Publication {
   title: string;
+  /** Used on the back of the card and by screen readers */
+  shortTitle: string;
+  authors: PublicationAuthor[];
   venue: string;
   year: number;
   summary: string;
+  result: {value: string; label: string; text: string};
   topics: string[];
+  accent: Accent;
   Icon: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
   url?: string;
 }
