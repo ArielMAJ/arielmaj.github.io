@@ -21,8 +21,8 @@ the visitor's country, and English.
 - The texts are in `src/messages`, one file per language.
 - What doesn't change with the language (dates, links, images, technologies) is in `src/data/content.ts`.
 
-To add a language, add it to `src/i18n/routing.ts` and `src/i18n/messages.ts`, and create its file in `src/messages`.
-A missing text fails the build.
+To add a language, add it to `src/i18n/routing.ts` and `src/i18n/messages.ts`, create its file in `src/messages`, and
+pick its flag in `src/components/LanguageMenu.tsx`. A missing text or flag fails the build.
 
 ## Light and dark modes
 

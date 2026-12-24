@@ -1,7 +1,8 @@
 import {defineRouting} from 'next-intl/routing';
 
 /**
- * To add a language: add it here, and its texts to `src/messages`. The build fails while a text is missing.
+ * To add a language: add it here, its texts to `src/messages` and its flag to `LanguageMenu`. The build fails while
+ * something is missing.
  */
 export const routing = defineRouting({
   locales: ['en', 'pt-BR', 'es'],
