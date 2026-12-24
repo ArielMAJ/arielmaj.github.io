@@ -27,7 +27,7 @@ const DesktopNav: FC<{currentSection: SectionId | null}> = memo(({currentSection
   const activeClass = classNames(baseClass, 'text-accent');
   const inactiveClass = classNames(baseClass, 'text-heading');
   return (
-    <header className="fixed top-0 z-50 hidden w-full items-center justify-between border-b border-line/50 bg-surface/80 px-4 py-2 backdrop-blur-md md:flex lg:grid lg:grid-cols-[1fr_auto_1fr]">
+    <header className="charcoal fixed top-0 z-50 hidden w-full items-center justify-between border-b border-white/10 bg-card/90 px-4 py-2 backdrop-blur-md md:flex lg:grid lg:grid-cols-[1fr_auto_1fr]">
       <nav className="flex gap-x-6 lg:col-start-2 lg:gap-x-8">
         {navSections.map(section => (
           <NavItem
@@ -98,7 +98,7 @@ const MobileNav: FC<{currentSection: SectionId | null}> = memo(({currentSection}
       </button>
       <div
         className={classNames(
-          'fixed top-[4.25rem] right-3 z-50 flex w-60 origin-top-right flex-col gap-y-1 rounded-2xl bg-card p-2 shadow-2xl ring-1 ring-line transition duration-200 ease-out will-change-transform motion-reduce:transition-none',
+          'charcoal fixed top-[4.25rem] right-3 z-50 flex w-60 origin-top-right flex-col gap-y-1 rounded-2xl bg-card p-2 shadow-2xl ring-1 ring-line transition duration-200 ease-out will-change-transform motion-reduce:transition-none',
           isOpen ? 'scale-100 opacity-100' : 'pointer-events-none scale-90 opacity-0',
         )}
         id="mobile-nav"

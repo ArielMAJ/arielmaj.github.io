@@ -14,7 +14,7 @@ import Section from '../Layout/Section';
 const Publications: FC = memo(() => {
   const t = useTranslations('publications');
   return (
-    <Section className="bg-surface-alt" sectionId={SectionId.Publications}>
+    <Section className="bg-surface" sectionId={SectionId.Publications}>
       <div className="flex flex-col gap-y-8">
         <h2 className="self-center text-center text-2xl font-bold text-heading">{t('title')}</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -115,7 +115,7 @@ const PublicationCard: FC<{publication: Publication}> = memo(
             </div>
           </>
         }
-        frontClassName="bg-paper p-6 font-serif ring-1 ring-line"
+        frontClassName="paper bg-card p-6 font-serif ring-1 ring-line"
         iconClassName="text-muted"
         label={shortTitle}
       />
