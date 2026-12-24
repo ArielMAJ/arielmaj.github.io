@@ -140,6 +140,7 @@ export const skills: SkillGroup[] = [
       {name: 'Python (FastAPI, Flask)'},
       {name: 'Java (Spring Boot)'},
       {name: 'Node.js (JS/TS)'},
+      {name: 'C#'},
       {name: 'Elixir'},
       {name: 'REST APIs'},
       {name: 'GraphQL'},
@@ -156,6 +157,7 @@ export const skills: SkillGroup[] = [
       {name: 'Event-driven systems'},
       {name: 'Kafka'},
       {name: 'RabbitMQ'},
+      {name: 'Google Pub/Sub'},
       {name: 'SOLID & Design Patterns'},
       {name: 'TDD'},
     ],
@@ -181,7 +183,7 @@ export const skills: SkillGroup[] = [
     Icon: CloudIcon,
     skills: [
       {name: 'AWS (SQS, SNS, S3)'},
-      {name: 'Google Cloud (GCP)'},
+      {name: 'Google Cloud (Functions, Storage)'},
       {name: 'IBM Cloud'},
       {name: 'OpenShift'},
       {name: 'Docker / Podman'},
@@ -380,7 +382,6 @@ export const experience: TimelineItem[] = [
   {
     date: 'Aug 2026 - Present',
     location: 'Certisign - São Paulo, Brazil',
-    technologies: ['SQL', 'Google Cloud'],
     title: 'Software Engineer',
     content: (
       <ul>
