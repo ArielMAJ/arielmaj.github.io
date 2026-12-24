@@ -1,5 +1,7 @@
 import {FC, memo, useCallback, useMemo, useState} from 'react';
 
+import {contactEmail} from '../../../data/data';
+
 interface FormData {
   name: string;
   email: string;
@@ -30,23 +32,33 @@ const ContactForm: FC = memo(() => {
   );
 
   const handleSendMessage = useCallback(
-    async (event: React.FormEvent<HTMLFormElement>) => {
+    (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      /**
-       * This is a good starting point to wire up your form submission logic
-       * */
-      console.log('Data to send: ', data);
+      // The site is static, so the message is handed to the visitor's own email app.
+      const subject = encodeURIComponent(`Portfolio contact from ${data.name}`);
+      const body = encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`);
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
     },
     [data],
   );
 
   const inputClasses =
-    'bg-neutral-700 border-0 focus:border-0 focus:outline-none focus:ring-1 focus:ring-orange-600 rounded-md placeholder:text-neutral-400 placeholder:text-sm text-neutral-200 text-sm';
+    'bg-neutral-700 border-0 focus:border-0 focus:outline-hidden focus:ring-1 focus:ring-orange-600 rounded-md placeholder:text-neutral-400 placeholder:text-sm text-neutral-200 text-sm';
 
   return (
-    <form className="grid min-h-[320px] grid-cols-1 gap-y-4" method="POST" onSubmit={handleSendMessage}>
-      <input className={inputClasses} name="name" onChange={onChange} placeholder="Name" required type="text" />
+    <form className="grid min-h-[320px] grid-cols-1 gap-y-4" onSubmit={handleSendMessage}>
       <input
+        aria-label="Name"
+        autoComplete="name"
+        className={inputClasses}
+        name="name"
+        onChange={onChange}
+        placeholder="Name"
+        required
+        type="text"
+      />
+      <input
+        aria-label="Email"
         autoComplete="email"
         className={inputClasses}
         name="email"
@@ -56,8 +68,9 @@ const ContactForm: FC = memo(() => {
         type="email"
       />
       <textarea
+        aria-label="Message"
         className={inputClasses}
-        maxLength={250}
+        maxLength={1000}
         name="message"
         onChange={onChange}
         placeholder="Message"
@@ -65,11 +78,11 @@ const ContactForm: FC = memo(() => {
         rows={6}
       />
       <button
-        aria-label="Submit contact form"
-        className="w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-none hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-stone-800"
+        className="w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-hidden hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-stone-800"
         type="submit">
         Send Message
       </button>
+      <p className="text-xs text-neutral-400">This opens your email app with the message ready to send.</p>
     </form>
   );
 });

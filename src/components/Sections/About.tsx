@@ -13,7 +13,7 @@ const About: FC = memo(() => {
         {!!profileImageSrc && (
           <div className="col-span-1 flex justify-center md:justify-start">
             <div className="relative h-24 w-24 overflow-hidden rounded-xl md:h-32 md:w-32">
-              <Image alt="about-me-image" className="h-full w-full object-cover" src={profileImageSrc} />
+              <Image alt="Ariel Menezes" className="h-full w-full object-cover" src={profileImageSrc} />
             </div>
           </div>
         )}
@@ -24,10 +24,10 @@ const About: FC = memo(() => {
           </div>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {aboutItems.map(({label, text, Icon}, idx) => (
-              <li className="col-span-1 flex  items-start gap-x-2" key={idx}>
+              <li className="col-span-1 flex items-start gap-x-2" key={idx}>
                 {Icon && <Icon className="h-5 w-5 text-white" />}
                 <span className="text-sm font-bold text-white">{label}:</span>
-                <span className=" text-sm text-gray-300">{text}</span>
+                <span className="text-sm text-gray-300">{text}</span>
               </li>
             ))}
           </ul>

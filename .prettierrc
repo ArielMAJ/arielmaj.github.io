@@ -6,5 +6,12 @@
   "tabWidth": 2,
   "trailingComma": "all",
   "useTabs": false,
-  "arrowParens": "avoid"
+  "arrowParens": "avoid",
+  "plugins": [
+    "prettier-plugin-tailwindcss"
+  ],
+  "tailwindStylesheet": "./src/globalStyles.css",
+  "tailwindFunctions": [
+    "classNames"
+  ]
 }

@@ -1,58 +1,82 @@
-import {FC, memo, PropsWithChildren} from 'react';
-import ReactCardFlipper from 'react-card-flipper';
+import {CheckBadgeIcon} from '@heroicons/react/24/outline';
+import classNames from 'classnames';
+import {FC, memo} from 'react';
 
-import {Skill as SkillType, SkillGroup as SkillGroupType} from '../../../data/dataDef';
+import {SkillGroup as SkillGroupType} from '../../../data/dataDef';
+import {accents} from '../../accents';
+import FlipCard from '../../FlipCard';
 
-export const SkillGroup: FC<PropsWithChildren<{skillGroup: SkillGroupType}>> = memo(({skillGroup}) => {
-  const {name, skills} = skillGroup;
-  return (
-    <ReactCardFlipper behavior="hover" className="ReactFlipCard flex flex-col">
-      <div className="ReactFlipCard ReactFlipCard__Front center flex">
-        <span className="text-center text-lg font-bold">{name}</span>
-      </div>
+const PREVIEW_SIZE = 3;
 
-      <div className="ReactFlipCard ReactFlipCard__Back center card flex flex-grow flex-col gap-y-2">
-        {skills.map((skill, index) => (
-          <Skill key={`${skill.name}-${index}`} skill={skill} />
-        ))}
-        <div className="shine"></div>
-        <div className="background">
-          <div className="tiles">
-            <div className="tile tile-1"></div>
-            <div className="tile tile-2"></div>
-            <div className="tile tile-3"></div>
-            <div className="tile tile-4"></div>
+export const SkillGroup: FC<{skillGroup: SkillGroupType}> = memo(
+  ({skillGroup: {name, skills, highlight, accent, Icon}}) => {
+    const remaining = skills.length - PREVIEW_SIZE;
+    const colors = accents[accent];
 
-            <div className="tile tile-5"></div>
-            <div className="tile tile-6"></div>
-            <div className="tile tile-7"></div>
-            <div className="tile tile-8"></div>
-
-            <div className="tile tile-9"></div>
-            <div className="tile tile-10"></div>
-          </div>
-
-          <div className="line line-1"></div>
-          <div className="line line-2"></div>
-          <div className="line line-3"></div>
-        </div>
-      </div>
-    </ReactCardFlipper>
-  );
-});
+    return (
+      <FlipCard
+        back={flipped => (
+          <>
+            <Icon
+              aria-hidden="true"
+              className={classNames(
+                'absolute -right-8 -bottom-8 h-44 w-44 text-white/10 transition-transform duration-1000 ease-out motion-reduce:transition-none',
+                flipped ? 'scale-100 rotate-0' : 'scale-50 rotate-45',
+              )}
+            />
+            <p aria-hidden="true" className="relative flex items-center gap-x-2 font-bold">
+              <Icon className="h-5 w-5" />
+              {name}
+            </p>
+            <ul className="relative flex flex-wrap gap-2 py-4">
+              {skills.map((skill, index) => (
+                <li
+                  className={classNames(
+                    'rounded-lg bg-white/10 px-2.5 py-1 text-sm font-medium ring-1 ring-white/25 transition duration-300 motion-reduce:transition-none',
+                    flipped ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
+                  )}
+                  key={skill.name}
+                  style={{transitionDelay: flipped ? `${250 + index * 45}ms` : '300ms'}}>
+                  {skill.name}
+                </li>
+              ))}
+            </ul>
+            <p className="relative mt-auto flex items-start gap-x-2 border-t border-white/20 pt-3 text-sm leading-snug text-white/90">
+              <CheckBadgeIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
+              {highlight}
+            </p>
+          </>
+        )}
+        backClassName={classNames('bg-linear-to-br p-5 text-white', colors.back)}
+        front={
+          <>
+            <span
+              aria-hidden="true"
+              className={classNames(
+                'absolute -top-44 -right-44 h-[26rem] w-[26rem] bg-radial to-transparent to-70%',
+                colors.glow,
+              )}
+            />
+            <span className={classNames('relative w-max rounded-xl p-2.5 ring-1', colors.icon)}>
+              <Icon aria-hidden="true" className="h-7 w-7" />
+            </span>
+            <h3 className="relative mt-auto pt-6 text-xl font-bold">{name}</h3>
+            <p aria-hidden="true" className="relative pt-1 text-sm text-neutral-300">
+              {skills
+                .slice(0, PREVIEW_SIZE)
+                .map(skill => skill.name)
+                .join(', ')}
+              {remaining > 0 && (
+                <span className={classNames('font-medium whitespace-nowrap', colors.text)}> +{remaining} more</span>
+              )}
+            </p>
+          </>
+        }
+        frontClassName="bg-linear-to-br from-neutral-800 to-neutral-950 p-5 text-white"
+        label={name}
+      />
+    );
+  },
+);
 
 SkillGroup.displayName = 'SkillGroup';
-
-export const Skill: FC<{skill: SkillType}> = memo(({skill}) => {
-  const {name} = skill;
-
-  return (
-    <div className="flex flex-col">
-      <span className="ml-2 text-sm font-medium">
-        <p>{name}</p>
-      </span>
-    </div>
-  );
-});
-
-Skill.displayName = 'Skill';

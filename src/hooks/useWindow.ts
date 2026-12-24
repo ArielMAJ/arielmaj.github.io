@@ -21,9 +21,9 @@ const useWindow = (): WindowSize => {
   // Set size at the first client-side load
   useEffect(() => {
     window.addEventListener('resize', handleSize);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the size is only known in the browser
     handleSize();
     return () => window.removeEventListener('resize', handleSize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return windowSize;
