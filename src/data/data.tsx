@@ -231,7 +231,6 @@ export const portfolioItems: PortfolioItem[] = [
       'A microservices platform for configuring, running, and visualizing Edge Computing simulations, built around the EdgeSimPy simulator.',
     technologies: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'FastAPI', 'Docker'],
     appUrl: 'https://interface.edgesimpy.artadevs.tech',
-    opensInNewTab: true,
     repoUrl: 'https://github.com/ArielMAJ/EdgeSimPy.WEB.Sys',
     image: portfolioImageEdgeSimPy,
   },

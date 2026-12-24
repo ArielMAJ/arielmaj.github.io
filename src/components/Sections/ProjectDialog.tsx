@@ -1,10 +1,10 @@
-import {Dialog} from '@headlessui/react';
 import {ArrowTopRightOnSquareIcon, XMarkIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import Image from 'next/image';
-import {FC, memo, useCallback, useLayoutEffect, useRef, useState} from 'react';
+import {FC, memo, SyntheticEvent, useCallback, useLayoutEffect, useRef, useState} from 'react';
 
 import {PortfolioItem} from '../../data/dataDef';
+import {useModalDialog} from '../../hooks/useModalDialog';
 import GithubIcon from '../Icon/GithubIcon';
 
 const ANIMATION_MS = 500;
@@ -26,10 +26,13 @@ const getDuration = () => (window.matchMedia('(prefers-reduced-motion: reduce)')
  */
 const ProjectDialog: FC<{item: PortfolioItem; origin: HTMLElement; onClose: () => void}> = memo(
   ({item: {title, appUrl, repoUrl, image}, origin, onClose}) => {
+    const dialogRef = useRef<HTMLDialogElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     const closingRef = useRef(false);
     const [closing, setClosing] = useState(false);
     const [loaded, setLoaded] = useState(false);
+    useModalDialog(dialogRef, true);
+
     const handleLoad = useCallback(() => setLoaded(true), []);
 
     useLayoutEffect(() => {
@@ -61,20 +64,34 @@ const ProjectDialog: FC<{item: PortfolioItem; origin: HTMLElement; onClose: () =
       animation.onfinish = onClose;
     }, [onClose, origin]);
 
+    const handleCancel = useCallback(
+      (event: SyntheticEvent) => {
+        event.preventDefault();
+        handleClose();
+      },
+      [handleClose],
+    );
+
     return (
-      <Dialog className="relative z-[60]" onClose={handleClose} open>
+      <dialog
+        aria-label={title}
+        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 focus:outline-none"
+        onCancel={handleCancel}
+        ref={dialogRef}
+        tabIndex={-1}>
         <div
           aria-hidden="true"
           className={classNames(
             'fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-500',
             closing ? 'opacity-0' : 'opacity-100',
           )}
+          onClick={handleClose}
         />
-        <Dialog.Panel
+        <div
           className="fixed left-[1vw] top-[1vh] flex h-[98vh] w-[98vw] flex-col overflow-hidden rounded-2xl bg-neutral-900 shadow-2xl ring-1 ring-white/10 supports-[height:1dvh]:top-[1dvh] supports-[height:1dvh]:h-[98dvh]"
           ref={panelRef}>
           <div className="flex items-center gap-x-1 border-b border-white/10 py-2 pl-4 pr-2">
-            <Dialog.Title className="min-w-0 flex-1 truncate font-bold text-white">{title}</Dialog.Title>
+            <h2 className="min-w-0 flex-1 truncate font-bold text-white">{title}</h2>
             <a className={actionClass} href={repoUrl} rel="noopener noreferrer" target="_blank">
               <span className="sr-only md:not-sr-only">Source code</span>
               <GithubIcon className="h-5 w-5" />
@@ -106,8 +123,8 @@ const ProjectDialog: FC<{item: PortfolioItem; origin: HTMLElement; onClose: () =
               title={title}
             />
           </div>
-        </Dialog.Panel>
-      </Dialog>
+        </div>
+      </dialog>
     );
   },
 );

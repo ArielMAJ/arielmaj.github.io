@@ -4,7 +4,17 @@ module.exports = {
   // darkMode: 'media', // or 'media' or 'class'
   theme: {
     extend: {
+      animation: {
+        'fade-in': 'fade 250ms ease-out',
+        'fade-out': 'fade-out 250ms ease-in forwards',
+        'slide-in': 'slide 250ms ease-out',
+        'slide-out': 'slide-out 250ms ease-in forwards',
+      },
       keyframes: {
+        fade: {from: {opacity: 0}},
+        'fade-out': {to: {opacity: 0}},
+        slide: {from: {transform: 'translateX(-100%)'}},
+        'slide-out': {to: {transform: 'translateX(-100%)'}},
         typing: {
           '0%, 100%': {width: '0%'},
           '30%, 70%': {width: '100%'},

@@ -87,8 +87,6 @@ export interface PortfolioItem {
   description: string;
   technologies: string[];
   appUrl: string;
-  /** Set to true when the app refuses to load inside an iframe */
-  opensInNewTab?: boolean;
   repoUrl: string;
   image: string | StaticImageData;
 }
