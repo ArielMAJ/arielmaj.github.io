@@ -2,7 +2,6 @@
 
 import {Listbox, ListboxButton, ListboxOption, ListboxOptions} from '@headlessui/react';
 import {CheckIcon, ChevronDownIcon} from '@heroicons/react/20/solid';
-import classNames from 'classnames';
 import {BR, ES, FlagComponent, US} from 'country-flag-icons/react/3x2';
 import {useLocale, useTranslations} from 'next-intl';
 import {FC, KeyboardEvent, memo, useCallback, useTransition} from 'react';
@@ -11,7 +10,6 @@ import {navSections} from '../data/content';
 import {useCurrentSection} from '../hooks/useCurrentSection';
 import {usePathname, useRouter} from '../i18n/navigation';
 import {Locale, localeNames, routing} from '../i18n/routing';
-import {controlClass} from './controls';
 
 /** Pictures instead of flag emojis, as Windows shows those as letters */
 const flags: Record<Locale, FlagComponent> = {en: US, 'pt-BR': BR, es: ES};
@@ -57,10 +55,7 @@ const LanguageMenu: FC = memo(() => {
     <Listbox as="div" className="md:relative" disabled={isPending} onChange={handleChange} value={locale}>
       <ListboxButton
         aria-label={`${t('language')}: ${localeNames[locale]}`}
-        className={classNames(
-          controlClass,
-          'group flex items-center gap-x-2 px-2.5 data-disabled:opacity-50 data-open:bg-heading/10',
-        )}
+        className="group flex h-10 cursor-pointer items-center gap-x-2 rounded-lg bg-transparent px-2.5 text-sm font-medium text-heading hover:bg-heading/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500 data-disabled:opacity-50 data-open:bg-heading/10"
         onKeyDown={handleKeyDown}>
         <Flag locale={locale} />
         {localeNames[locale]}
