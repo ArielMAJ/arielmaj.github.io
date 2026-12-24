@@ -1,6 +1,5 @@
 import {ArrowTopRightOnSquareIcon, XMarkIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
-import Image from 'next/image';
 import {FC, memo, SyntheticEvent, useCallback, useLayoutEffect, useRef, useState} from 'react';
 
 import {PortfolioItem} from '../../data/dataDef';
@@ -25,7 +24,7 @@ const getDuration = () => (window.matchMedia('(prefers-reduced-motion: reduce)')
  * The clicked card grows to fill the screen and loads the app in an iframe, then shrinks back into place on close.
  */
 const ProjectDialog: FC<{item: PortfolioItem; origin: HTMLElement; onClose: () => void}> = memo(
-  ({item: {title, appUrl, repoUrl, image}, origin, onClose}) => {
+  ({item: {title, appUrl, repoUrl}, origin, onClose}) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     const closingRef = useRef(false);
@@ -54,7 +53,11 @@ const ProjectDialog: FC<{item: PortfolioItem; origin: HTMLElement; onClose: () =
       closingRef.current = true;
       setClosing(true);
       const animation = panel.animate(
-        [toFrame(panel.getBoundingClientRect()), toFrame(origin.getBoundingClientRect())],
+        [
+          {...toFrame(panel.getBoundingClientRect()), opacity: 1},
+          {offset: 0.6, opacity: 1},
+          {...toFrame(origin.getBoundingClientRect()), opacity: 0},
+        ],
         {
           duration: getDuration(),
           easing: 'ease-in-out',
@@ -105,18 +108,21 @@ const ProjectDialog: FC<{item: PortfolioItem; origin: HTMLElement; onClose: () =
             </button>
           </div>
           <div className="relative flex-1 overflow-hidden">
-            <Image alt="" className="absolute inset-0 h-full w-full object-cover object-top" src={image} />
             {!loaded && (
-              <p
-                className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-neutral-900/90 px-4 py-2 text-sm font-medium whitespace-nowrap text-white"
+              <div
+                className="absolute inset-0 flex flex-col items-center justify-center gap-y-4 text-sm font-medium text-neutral-300"
                 role="status">
-                Loading app...
-              </p>
+                <span
+                  aria-hidden="true"
+                  className="h-10 w-10 animate-spin rounded-full border-4 border-white/15 border-t-orange-500"
+                />
+                Loading {title}...
+              </div>
             )}
             <iframe
               className={classNames(
                 'absolute inset-0 h-full w-full border-0 transition-opacity duration-300',
-                loaded && !closing ? 'bg-white opacity-100' : 'opacity-0',
+                loaded ? 'bg-white opacity-100' : 'opacity-0',
               )}
               onLoad={handleLoad}
               src={appUrl}
