@@ -8,7 +8,7 @@ import Socials from '../Socials';
 const Footer: FC = memo(() => {
   const t = useTranslations('footer');
   return (
-    <footer className="relative bg-footer px-4 pt-12 pb-6 sm:px-8 sm:pt-14 sm:pb-8">
+    <footer className="relative bg-neutral-900 px-4 pt-12 pb-6 sm:px-8 sm:pt-14 sm:pb-8">
       <div className="absolute inset-x-0 -top-4 flex justify-center sm:-top-6">
         <a
           aria-label={t('top')}

@@ -27,7 +27,7 @@ const icons: Record<ContactType, ContactValue['Icon']> = {
 const Contact: FC = memo(() => {
   const t = useTranslations('contact');
   return (
-    <Section className="bg-surface" sectionId={SectionId.Contact}>
+    <Section className="charcoal bg-surface" sectionId={SectionId.Contact}>
       <div className="flex flex-col gap-y-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-center">
           <EnvelopeIcon aria-hidden="true" className="hidden h-16 w-16 text-heading md:block" />

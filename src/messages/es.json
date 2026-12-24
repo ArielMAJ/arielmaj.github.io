@@ -24,7 +24,7 @@
   },
   "about": {
     "title": "Sobre mí",
-    "description": "Creo sistemas de backend y de IA que resuelven problemas cotidianos de los negocios. En una fintech, creé un sistema de agentes que resuelve por sí solo cerca del 20% de los tickets de soporte. En IBM, trabajé como consultor de un gran banco brasileño y fui líder técnico de un equipo de siete ingenieros. Me gusta entrar pronto en el problema, hablar con quienes lo tienen y acompañar la solución hasta que funcione de forma fiable en producción.",
+    "description": "Creo sistemas de backend y de IA que resuelven problemas cotidianos de los negocios. En una fintech, creé un sistema de agentes que resuelve por sí solo cerca del 20% de los tickets de soporte. En IBM, trabajé como consultor de un gran banco brasileño y lideré técnicamente a un equipo de siete ingenieros. Me gusta entrar pronto en el problema, hablar con quienes lo tienen y acompañar la solución hasta que funcione de forma fiable en producción.",
     "facts": {
       "nationality": {
         "label": "Nacionalidad",
@@ -64,7 +64,7 @@
       },
       "team": {
         "value": "7 ingenieros",
-        "label": "en el equipo de un gran banco en el que fui líder técnico"
+        "label": "en el equipo de un gran banco que lideré técnicamente"
       }
     },
     "jobs": {
@@ -84,7 +84,7 @@
         "title": "Ingeniero de Software",
         "place": "IBM - São Paulo, Brasil (Remoto)",
         "consultant": "Consultor de un <b>gran banco brasileño</b>, definiendo soluciones con arquitectos y equipos de producto y luego desarrollándolas.",
-        "lead": "Fui líder técnico de un <b>equipo de 7 ingenieros</b>, impulsando decisiones de arquitectura, estándares de revisión de código y programación en pareja.",
+        "lead": "Lideré técnicamente a un <b>equipo de 7 ingenieros</b>, impulsando decisiones de arquitectura, estándares de revisión de código y programación en pareja.",
         "payments": "Desarrollé servicios de pagos y crédito orientados a eventos en una plataforma que originó <b>R$ 5,6 mil millones</b> en crédito rural en 2025, incluidas API REST idempotentes y flujos de reintento con backoff."
       },
       "solfacil": {

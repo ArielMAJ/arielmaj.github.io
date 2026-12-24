@@ -24,7 +24,7 @@ const Hero: FC = memo(() => {
       <div className="relative flex h-screen w-full items-center justify-center bg-black">
         <Image alt="" className="absolute z-0 h-full w-full object-cover" placeholder="blur" preload src={heroImage} />
         <div className="z-10 max-w-(--breakpoint-lg) px-4 lg:px-0">
-          <div className="flex flex-col items-center gap-y-6 rounded-xl bg-gray-800/40 p-6 text-center shadow-lg backdrop-blur-xs dark:bg-black/50">
+          <div className="flex flex-col items-center gap-y-6 rounded-xl bg-gray-800/40 p-6 text-center shadow-lg backdrop-blur-xs">
             <h1 className="text-4xl font-bold text-white sm:text-5xl lg:text-7xl">{t('title')}</h1>
             <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg [&_strong]:text-stone-100">
               {t.rich('description', richText)}

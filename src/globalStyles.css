@@ -7,42 +7,62 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  The colors of each mode. The components use only these names, such as `bg-surface` and `text-heading`, so changing
-  a mode or adding another one happens only here.
+  The components use only the names below, such as `bg-surface` and `text-heading`, so changing a mode happens only here.
+
+  The page alternates between two kinds of section. The `charcoal` ones are the same in both modes, and the others are
+  light or gray. The `paper` cards are always light, and a bit dimmer in the dark mode.
 */
 :root {
-  --surface: var(--color-white);
-  --surface-alt: var(--color-neutral-100);
+  --surface: var(--color-neutral-100);
   --card: var(--color-white);
-  --heading: var(--color-neutral-900);
+  --heading: var(--color-neutral-800);
   --body: var(--color-neutral-700);
   --muted: var(--color-neutral-600);
   --line: var(--color-neutral-300);
   --chip: var(--color-neutral-100);
   --field: var(--color-neutral-100);
-  --accent: var(--color-orange-700);
-  --footer: var(--color-neutral-900);
-  --paper: #fffdf7;
+  --accent: var(--color-orange-600);
 }
 
 .dark {
-  --surface: var(--color-neutral-900);
-  --surface-alt: #1f1f1f;
+  --surface: #3b3b3b;
   --card: var(--color-neutral-800);
-  --heading: var(--color-neutral-100);
+  --heading: var(--color-white);
+  --body: var(--color-neutral-200);
+  --muted: var(--color-neutral-400);
+  --line: #575757;
+  --chip: var(--color-neutral-700);
+  --field: var(--color-neutral-800);
+  --accent: var(--color-orange-400);
+}
+
+.charcoal {
+  --surface: var(--color-neutral-800);
+  --card: var(--color-neutral-900);
+  --heading: var(--color-white);
   --body: var(--color-neutral-300);
   --muted: var(--color-neutral-400);
   --line: var(--color-neutral-700);
   --chip: var(--color-neutral-700);
-  --field: var(--color-neutral-800);
-  --accent: var(--color-orange-400);
-  --footer: var(--color-neutral-950);
-  --paper: #2a2723;
+  --field: #363636;
+  --accent: var(--color-orange-500);
+}
+
+.paper {
+  --card: #fffdf7;
+  --heading: var(--color-neutral-900);
+  --body: var(--color-neutral-700);
+  --muted: var(--color-neutral-600);
+  --line: var(--color-neutral-300);
+}
+
+.dark .paper {
+  --card: #f1ece0;
+  --line: #cfc8b8;
 }
 
 @theme inline {
   --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
   --color-card: var(--card);
   --color-heading: var(--heading);
   --color-body: var(--body);
@@ -51,8 +71,6 @@
   --color-chip: var(--chip);
   --color-field: var(--field);
   --color-accent: var(--accent);
-  --color-footer: var(--footer);
-  --color-paper: var(--paper);
 }
 
 /*
@@ -112,6 +130,10 @@
       'Helvetica Neue',
       sans-serif;
     background-color: var(--surface);
+  }
+
+  .charcoal {
+    color: var(--body);
   }
 
   td,
