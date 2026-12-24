@@ -1,4 +1,9 @@
+'use client';
+
+import {useTranslations} from 'next-intl';
 import {FC, memo, useCallback, useMemo, useState} from 'react';
+
+import {contactEmail} from '../../../data/data';
 
 interface FormData {
   name: string;
@@ -7,6 +12,7 @@ interface FormData {
 }
 
 const ContactForm: FC = memo(() => {
+  const t = useTranslations('contact');
   const defaultData = useMemo(
     () => ({
       name: '',
@@ -30,46 +36,57 @@ const ContactForm: FC = memo(() => {
   );
 
   const handleSendMessage = useCallback(
-    async (event: React.FormEvent<HTMLFormElement>) => {
+    (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      /**
-       * This is a good starting point to wire up your form submission logic
-       * */
-      console.log('Data to send: ', data);
+      // The site is static, so the message is handed to the visitor's own email app.
+      const subject = encodeURIComponent(t('subject', {name: data.name}));
+      const body = encodeURIComponent(`${data.message}\n\n${data.name}\n${data.email}`);
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
     },
-    [data],
+    [data, t],
   );
 
   const inputClasses =
-    'bg-neutral-700 border-0 focus:border-0 focus:outline-none focus:ring-1 focus:ring-orange-600 rounded-md placeholder:text-neutral-400 placeholder:text-sm text-neutral-200 text-sm';
+    'bg-field border-0 ring-1 ring-line focus:border-0 focus:outline-hidden focus:ring-2 focus:ring-orange-600 rounded-md placeholder:text-muted placeholder:text-sm text-heading text-sm';
 
   return (
-    <form className="grid min-h-[320px] grid-cols-1 gap-y-4" method="POST" onSubmit={handleSendMessage}>
-      <input className={inputClasses} name="name" onChange={onChange} placeholder="Name" required type="text" />
+    <form className="grid min-h-[320px] grid-cols-1 gap-y-4" onSubmit={handleSendMessage}>
       <input
+        aria-label={t('name')}
+        autoComplete="name"
+        className={inputClasses}
+        name="name"
+        onChange={onChange}
+        placeholder={t('name')}
+        required
+        type="text"
+      />
+      <input
+        aria-label={t('email')}
         autoComplete="email"
         className={inputClasses}
         name="email"
         onChange={onChange}
-        placeholder="Email"
+        placeholder={t('email')}
         required
         type="email"
       />
       <textarea
+        aria-label={t('message')}
         className={inputClasses}
-        maxLength={250}
+        maxLength={1000}
         name="message"
         onChange={onChange}
-        placeholder="Message"
+        placeholder={t('message')}
         required
         rows={6}
       />
       <button
-        aria-label="Submit contact form"
-        className="w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-none hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-stone-800"
+        className="w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-hidden hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-surface"
         type="submit">
-        Send Message
+        {t('send')}
       </button>
+      <p className="text-xs text-muted">{t('hint')}</p>
     </form>
   );
 });

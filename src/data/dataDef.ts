@@ -1,5 +1,5 @@
 import {StaticImageData} from 'next/image';
-import {FC, ForwardRefExoticComponent, SVGProps} from 'react';
+import {FC, ForwardRefExoticComponent, JSX, SVGProps} from 'react';
 
 import {IconProps} from '../components/Icon/Icon';
 
@@ -21,7 +21,7 @@ export interface HomepageMeta {
  * Hero section
  */
 export interface Hero {
-  imageSrc: string;
+  imageSrc: string | StaticImageData;
   name: string;
   description: JSX.Element;
   actions: HeroActionItem[];
@@ -38,7 +38,7 @@ interface HeroActionItem {
  * About section
  */
 export interface About {
-  profileImageSrc?: string;
+  profileImageSrc?: string | StaticImageData;
   description: string;
   aboutItems: AboutItem[];
 }
@@ -68,8 +68,14 @@ export interface Skill {
   max?: number;
 }
 
+export type Accent = 'emerald' | 'orange' | 'sky' | 'violet';
+
 export interface SkillGroup {
   name: string;
+  accent: Accent;
+  /** A result or fact that backs the skills up, shown on the back of the card */
+  highlight: string;
+  Icon: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
   skills: Skill[];
 }
 
@@ -79,8 +85,33 @@ export interface SkillGroup {
 export interface PortfolioItem {
   title: string;
   description: string;
-  url: string;
+  technologies: string[];
+  appUrl: string;
+  repoUrl: string;
   image: string | StaticImageData;
+}
+
+/**
+ * Publications section
+ */
+export interface PublicationAuthor {
+  name: string;
+  me?: boolean;
+}
+
+export interface Publication {
+  title: string;
+  /** Used on the back of the card and by screen readers */
+  shortTitle: string;
+  authors: PublicationAuthor[];
+  venue: string;
+  year: number;
+  summary: string;
+  result: {value: string; label: string; text: string};
+  topics: string[];
+  accent: Accent;
+  Icon: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
+  url?: string;
 }
 
 /**
@@ -91,6 +122,18 @@ export interface TimelineItem {
   location: string;
   title: string;
   content: JSX.Element;
+  technologies?: string[];
+}
+
+export interface ResumeHighlight {
+  value: string;
+  label: string;
+  source: string;
+}
+
+export interface ResumeList {
+  title: string;
+  items: string[];
 }
 
 /**
