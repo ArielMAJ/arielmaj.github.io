@@ -319,11 +319,11 @@ export const publications: Publication[] = [
     venue: 'BRACIS',
     year: 2021,
     summary:
-      'We tested whether face detection models fail more often for some groups of people, using images from a real system that prevents fraud on public transportation in Salvador, Brazil.',
+      'We tested whether face detection models work equally well for everyone, using images from a real system that prevents fraud on public transportation in Salvador, Brazil.',
     result: {
-      value: '3 of 3',
-      label: 'models failed more for Black people',
-      text: 'YOLO, MTCNN, and ResNet all had significantly higher error rates for Black passengers than for white passengers, which shows the risk of deploying them without checks.',
+      value: '1,038',
+      label: 'real-world images in a fairness audit',
+      text: 'Specialists labeled the images, and statistical tests compared YOLO, MTCNN, and ResNet across demographic groups. Accuracy was not equal for everyone, which shows why AI systems need fairness checks before they are deployed.',
     },
     topics: ['AI ethics', 'Computer vision', 'Fairness'],
     accent: 'violet',
