@@ -62,7 +62,8 @@ const MobileNav: FC<{currentSection: SectionId | null}> = memo(({currentSection}
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
+      // Handled already when it closed the language menu
+      if (event.key === 'Escape' && !event.defaultPrevented) setIsOpen(false);
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
