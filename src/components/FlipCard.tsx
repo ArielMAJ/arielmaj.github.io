@@ -47,19 +47,22 @@ const FlipCard: FC<FlipCardProps> = memo(
             'grid transition-transform duration-700 ease-[cubic-bezier(0.34,1.3,0.64,1)] transform-3d motion-reduce:transition-none',
             {'rotate-y-180': flipped},
           )}>
-          <div className={classNames(faceClass, frontClassName)}>{front}</div>
-          <div className={classNames(faceClass, 'rotate-y-180', backClassName)}>{back(flipped)}</div>
+          <div className={classNames(faceClass, frontClassName)}>
+            {front}
+            <FlipIcon className={iconClassName} flipped={flipped} />
+          </div>
+          <div className={classNames(faceClass, 'rotate-y-180', backClassName)}>
+            {back(flipped)}
+            <FlipIcon className="text-white/70" flipped={flipped} />
+          </div>
         </div>
+        {/* Only for the keyboard and screen readers. The icons are on the faces, so they turn with the card */}
         <button
           aria-label={`Flip ${label} card`}
           aria-pressed={pinned}
-          className={classNames(
-            'absolute top-3 right-3 cursor-pointer rounded-full p-2 transition duration-500 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500',
-            flipped ? 'rotate-180 text-white/70' : iconClassName,
-          )}
-          type="button">
-          <ArrowPathIcon aria-hidden="true" className="h-4 w-4" />
-        </button>
+          className="absolute top-3 right-3 h-8 w-8 cursor-pointer rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500"
+          type="button"
+        />
       </div>
     );
   },
@@ -67,3 +70,17 @@ const FlipCard: FC<FlipCardProps> = memo(
 
 FlipCard.displayName = 'FlipCard';
 export default FlipCard;
+
+/** Each face has one. Besides turning with the card, it spins */
+const FlipIcon: FC<{className: string; flipped: boolean}> = memo(({className, flipped}) => (
+  <ArrowPathIcon
+    aria-hidden="true"
+    className={classNames(
+      'absolute top-5 right-5 h-4 w-4 transition-transform duration-700 motion-reduce:transition-none',
+      className,
+      {'rotate-180': flipped},
+    )}
+  />
+));
+
+FlipIcon.displayName = 'FlipIcon';

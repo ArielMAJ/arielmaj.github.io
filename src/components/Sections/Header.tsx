@@ -1,24 +1,14 @@
 import classNames from 'classnames';
 import Link from 'next/link';
-import {FC, memo, useCallback, useEffect, useMemo, useState} from 'react';
+import {FC, memo, useCallback, useEffect, useState} from 'react';
 
 import {SectionId} from '../../data/data';
-import {useNavObserver} from '../../hooks/useNavObserver';
+import {useCurrentSection} from '../../hooks/useCurrentSection';
 
-export const headerID = 'headerNav';
+const navSections = [SectionId.About, SectionId.Resume, SectionId.Portfolio, SectionId.Publications, SectionId.Contact];
 
 const Header: FC = memo(() => {
-  const [currentSection, setCurrentSection] = useState<SectionId | null>(null);
-  const navSections = useMemo(
-    () => [SectionId.About, SectionId.Resume, SectionId.Portfolio, SectionId.Publications, SectionId.Contact],
-    [],
-  );
-
-  const intersectionHandler = useCallback((section: SectionId | null) => {
-    if (section) setCurrentSection(section);
-  }, []);
-
-  useNavObserver(navSections.map(section => `#${section}`).join(','), intersectionHandler);
+  const currentSection = useCurrentSection(navSections);
 
   return (
     <>
@@ -31,11 +21,11 @@ const Header: FC = memo(() => {
 const DesktopNav: FC<{navSections: SectionId[]; currentSection: SectionId | null}> = memo(
   ({navSections, currentSection}) => {
     const baseClass =
-      '-m-1.5 p-1.5 rounded-md font-bold first-letter:uppercase hover:transition-colors hover:duration-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500 sm:hover:text-orange-500 text-neutral-100';
+      '-m-1.5 p-1.5 rounded-md font-bold first-letter:uppercase hover:transition-colors hover:duration-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500 sm:hover:text-orange-500';
     const activeClass = classNames(baseClass, 'text-orange-500');
     const inactiveClass = classNames(baseClass, 'text-neutral-100');
     return (
-      <header className="fixed top-0 z-50 hidden w-full bg-neutral-900/50 p-4 backdrop-blur-sm sm:block" id={headerID}>
+      <header className="fixed top-0 z-50 hidden w-full bg-neutral-900/50 p-4 backdrop-blur-sm sm:block">
         <nav className="flex justify-center gap-x-8">
           {navSections.map(section => (
             <NavItem
@@ -131,7 +121,11 @@ const NavItem: FC<{
   inactiveClass: string;
 }> = memo(({section, current, inactiveClass, activeClass}) => {
   return (
-    <Link className={classNames(current ? activeClass : inactiveClass)} href={`/#${section}`} key={section}>
+    <Link
+      aria-current={current ? 'location' : undefined}
+      className={classNames(current ? activeClass : inactiveClass)}
+      href={`/#${section}`}
+      key={section}>
       {section}
     </Link>
   );
