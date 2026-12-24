@@ -220,7 +220,11 @@ export const resumeFile = '/Ariel_Menezes_Resume.pdf';
 /** The numbers that a recruiter should see first */
 export const resumeHighlights: ResumeHighlight[] = [
   {value: '~20%', label: 'of support tickets resolved by the AI agents I built', source: 'Solfácil'},
-  {value: '120s to 0.5s', label: 'to load a page, after I fixed its database queries', source: 'Certisign'},
+  {
+    value: 'Up to 900x faster',
+    label: 'database queries, cutting a page load from 120s to under 0.5s',
+    source: 'Certisign',
+  },
   {value: '7 engineers', label: 'in the team I technically led for a major bank', source: 'IBM'},
 ];
 
@@ -385,8 +389,8 @@ export const experience: TimelineItem[] = [
           system with high-availability and compliance requirements.
         </li>
         <li>
-          Cut document search page load <strong>from 120s to under 500ms</strong> by replacing in-memory loads and N+1
-          queries with filtered database queries.
+          Cut document search page load <strong>from 120s to under 500ms</strong>, with the main query{' '}
+          <strong>~900x faster</strong>, by replacing in-memory loads and N+1 queries with filtered database queries.
         </li>
       </ul>
     ),
