@@ -12,7 +12,7 @@ import TimelineItem from './TimelineItem';
 const Resume: FC = memo(() => {
   const t = useTranslations('resume');
   return (
-    <Section className="bg-surface-alt" sectionId={SectionId.Resume}>
+    <Section className="bg-surface" sectionId={SectionId.Resume}>
       <Highlights />
       <div className="flex flex-col divide-y-2 divide-line">
         <ResumeSection title={t('work')}>

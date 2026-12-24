@@ -22,7 +22,7 @@ const Portfolio: FC = memo(() => {
   const handleClose = useCallback(() => setOpenProject(null), []);
 
   return (
-    <Section className="bg-surface" sectionId={SectionId.Portfolio}>
+    <Section className="charcoal bg-surface" sectionId={SectionId.Portfolio}>
       <div className="flex flex-col gap-y-8">
         <h2 className="self-center text-center text-2xl font-bold text-heading">{t('title')}</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -58,7 +58,7 @@ const ProjectCard: FC<{project: Project; onOpen: (project: OpenProject) => void}
 
   return (
     <article
-      className="group relative flex flex-col overflow-hidden rounded-2xl bg-card shadow-lg ring-1 shadow-black/10 ring-line transition duration-300 focus-within:ring-orange-500 hover:ring-orange-500 motion-safe:hover:-translate-y-1 dark:shadow-black/30"
+      className="group relative flex flex-col overflow-hidden rounded-2xl bg-card shadow-lg ring-1 shadow-black/30 ring-line transition duration-300 focus-within:ring-orange-500 hover:ring-orange-500 motion-safe:hover:-translate-y-1"
       ref={cardRef}>
       <div className="relative overflow-hidden">
         <Image

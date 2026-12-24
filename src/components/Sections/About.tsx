@@ -9,7 +9,7 @@ import Section from '../Layout/Section';
 const About: FC = memo(() => {
   const t = useTranslations('about');
   return (
-    <Section className="bg-surface" sectionId={SectionId.About}>
+    <Section className="charcoal bg-surface" sectionId={SectionId.About}>
       <div className="grid grid-cols-1 gap-y-4 md:grid-cols-4">
         <div className="col-span-1 flex justify-center md:justify-start">
           <div className="relative h-24 w-24 overflow-hidden rounded-xl md:h-32 md:w-32">

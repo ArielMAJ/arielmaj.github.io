@@ -24,7 +24,7 @@
   },
   "about": {
     "title": "Sobre mim",
-    "description": "Crio sistemas de backend e de IA que resolvem problemas do dia a dia dos negócios. Em uma fintech, criei um sistema de agentes que resolve cerca de 20% dos chamados de suporte sozinho. Na IBM, atuei como consultor de um grande banco brasileiro e fui líder técnico de um time de sete engenheiros. Gosto de entrar cedo no problema, conversar com quem convive com ele e acompanhar a solução até que ela funcione de forma confiável em produção.",
+    "description": "Crio sistemas de backend e de IA que resolvem problemas do dia a dia dos negócios. Em uma fintech, criei um sistema de agentes que resolve cerca de 20% dos chamados de suporte sozinho. Na IBM, atuei como consultor de um grande banco brasileiro e liderei tecnicamente um time de sete engenheiros. Gosto de entrar cedo no problema, conversar com quem convive com ele e acompanhar a solução até que ela funcione de forma confiável em produção.",
     "facts": {
       "nationality": {
         "label": "Nacionalidade",
@@ -64,7 +64,7 @@
       },
       "team": {
         "value": "7 engenheiros",
-        "label": "no time de um grande banco em que fui líder técnico"
+        "label": "no time de um grande banco que liderei tecnicamente"
       }
     },
     "jobs": {
@@ -84,7 +84,7 @@
         "title": "Engenheiro de Software",
         "place": "IBM - São Paulo, Brasil (Remoto)",
         "consultant": "Consultor de um <b>grande banco brasileiro</b>, definindo soluções com arquitetos e times de produto e depois as desenvolvendo.",
-        "lead": "Fui líder técnico de um <b>time de 7 engenheiros</b>, conduzindo decisões de arquitetura, padrões de revisão de código e programação em par.",
+        "lead": "Liderei tecnicamente um <b>time de 7 engenheiros</b>, conduzindo decisões de arquitetura, padrões de revisão de código e programação em par.",
         "payments": "Desenvolvi serviços de pagamentos e crédito orientados a eventos em uma plataforma que originou <b>R$ 5,6 bilhões</b> em crédito rural em 2025, incluindo APIs REST idempotentes e fluxos de retentativa com backoff."
       },
       "solfacil": {

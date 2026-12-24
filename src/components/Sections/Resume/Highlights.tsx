@@ -19,7 +19,7 @@ const Highlights: FC = memo(() => {
         ))}
       </ul>
       <a
-        className="flex items-center gap-x-2 rounded-full bg-orange-700 px-6 py-3 text-center font-bold text-white shadow-md transition-colors hover:bg-orange-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+        className="flex items-center gap-x-2 rounded-full bg-orange-600 px-6 py-3 text-center font-bold text-white shadow-md transition-colors hover:bg-orange-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
         download
         href={resumeFile}>
         <ArrowDownTrayIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
