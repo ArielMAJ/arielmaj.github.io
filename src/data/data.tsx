@@ -108,7 +108,7 @@ export const aboutData: About = {
     {label: 'Nationality', text: 'Brazilian', Icon: FlagIcon},
     {label: 'Interests', text: 'AI agents, distributed systems, backend architecture', Icon: SparklesIcon},
     {label: 'Study', text: 'Ph.D. in Computer Science, UFBA', Icon: AcademicCapIcon},
-    {label: 'Employment', text: 'Certisign, SENAI CIMATEC', Icon: BuildingOffice2Icon},
+    {label: 'Employment', text: 'Engineer at Certisign and professor at SENAI CIMATEC', Icon: BuildingOffice2Icon},
   ],
 };
 
