@@ -382,6 +382,17 @@ export const experience: TimelineItem[] = [
   {
     date: 'Aug 2026 - Present',
     location: 'Certisign - São Paulo, Brazil',
+    technologies: [
+      'C#',
+      'SQL Server',
+      'Google Cloud',
+      'Pub/Sub',
+      'RabbitMQ',
+      'Redis',
+      'React',
+      'Angular',
+      'Playwright',
+    ],
     title: 'Software Engineer',
     content: (
       <ul>
