@@ -6,11 +6,11 @@ import {
   CloudIcon,
   CpuChipIcon,
   CubeTransparentIcon,
+  FireIcon,
   FlagIcon,
   LanguageIcon,
   ScaleIcon,
   ServerStackIcon,
-  ShareIcon,
   SparklesIcon,
   TrophyIcon,
   WindowIcon,
@@ -274,11 +274,11 @@ export const publications: Publication[] = [
     result: {
       value: '8.7x',
       label: 'lower average latency',
-      text: 'The best case in simulations with the cloud available. IGNIS also broke fewer response-time limits than Thea and Tetris, the two strategies it was compared with.',
+      text: 'The best case in simulations with the cloud available. IGNIS also broke fewer response-time limits than Thea and Tetris, the two state-of-the-art strategies it was benchmarked against.',
     },
     topics: ['Multi-agent systems', 'Edge computing', 'Smart cities'],
     accent: 'orange',
-    Icon: ShareIcon,
+    Icon: FireIcon,
   },
   {
     title:
