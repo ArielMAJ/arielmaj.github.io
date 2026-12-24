@@ -53,7 +53,7 @@ const ProjectCard: FC<{item: PortfolioItem; onOpen: (project: OpenProject) => vo
 
   return (
     <article
-      className="group relative flex flex-col overflow-hidden rounded-2xl bg-neutral-900 shadow-lg shadow-black/30 ring-1 ring-white/10 transition duration-300 focus-within:ring-orange-500 hover:ring-orange-500 motion-safe:hover:-translate-y-1"
+      className="group relative flex flex-col overflow-hidden rounded-2xl bg-neutral-900 shadow-lg ring-1 shadow-black/30 ring-white/10 transition duration-300 focus-within:ring-orange-500 hover:ring-orange-500 motion-safe:hover:-translate-y-1"
       ref={cardRef}>
       <div className="relative overflow-hidden">
         <Image
@@ -65,7 +65,7 @@ const ProjectCard: FC<{item: PortfolioItem; onOpen: (project: OpenProject) => vo
         />
         <span
           aria-hidden="true"
-          className="absolute bottom-3 right-3 flex items-center gap-x-1.5 rounded-full bg-neutral-900/90 px-3 py-1.5 text-xs font-medium text-white transition-colors group-hover:bg-orange-700">
+          className="absolute right-3 bottom-3 flex items-center gap-x-1.5 rounded-full bg-neutral-900/90 px-3 py-1.5 text-xs font-medium text-white transition-colors group-hover:bg-orange-700">
           <PlayIcon className="h-4 w-4" />
           Open app
         </span>
@@ -74,7 +74,7 @@ const ProjectCard: FC<{item: PortfolioItem; onOpen: (project: OpenProject) => vo
         <h3 className="font-bold text-white group-hover:text-orange-500">
           <a
             aria-haspopup="dialog"
-            className="after:absolute after:inset-0 focus:outline-none"
+            className="after:absolute after:inset-0 focus:outline-hidden"
             href={appUrl}
             onClick={handleClick}
             rel="noopener noreferrer">
@@ -91,7 +91,7 @@ const ProjectCard: FC<{item: PortfolioItem; onOpen: (project: OpenProject) => vo
         </ul>
         <a
           aria-label={`${title} source code on GitHub`}
-          className="relative z-10 flex w-max items-center gap-x-2 rounded-md py-1 text-sm font-medium text-neutral-300 hover:text-orange-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+          className="relative z-10 flex w-max items-center gap-x-2 rounded-md py-1 text-sm font-medium text-neutral-300 hover:text-orange-500 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500"
           href={repoUrl}
           rel="noopener noreferrer"
           target="_blank">

@@ -26,7 +26,7 @@ const MobileMenu: FC<PropsWithChildren<{onClose: () => void}>> = memo(({children
   return (
     <dialog
       aria-label="Menu"
-      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 focus:outline-none sm:hidden"
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 focus:outline-hidden sm:hidden"
       onCancel={handleCancel}
       ref={dialogRef}
       tabIndex={-1}>

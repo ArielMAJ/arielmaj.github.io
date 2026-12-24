@@ -1,6 +1,6 @@
 import {FC, memo} from 'react';
 
-import {TimelineItem} from '../../../data/dataDef';
+import type {TimelineItem} from '../../../data/dataDef';
 
 const TimelineItem: FC<{item: TimelineItem}> = memo(({item}) => {
   const {title, date, location, content} = item;
@@ -14,7 +14,7 @@ const TimelineItem: FC<{item: TimelineItem}> = memo(({item}) => {
           <span className="text-sm">{date}</span>
         </div>
       </div>
-      <div className="prose prose-neutral max-w-none prose-p:my-0 prose-ul:my-0">{content}</div>
+      <div className="prose max-w-none prose-neutral prose-p:my-0 prose-ul:my-0">{content}</div>
     </div>
   );
 });

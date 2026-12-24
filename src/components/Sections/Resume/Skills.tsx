@@ -7,7 +7,7 @@ import {SkillAccent, SkillGroup as SkillGroupType} from '../../../data/dataDef';
 const PREVIEW_SIZE = 3;
 
 const faceClass =
-  'relative col-start-1 row-start-1 flex flex-col overflow-hidden rounded-2xl p-5 text-white shadow-md [backface-visibility:hidden] transition-shadow duration-300 group-hover:shadow-xl';
+  'relative col-start-1 row-start-1 flex flex-col overflow-hidden rounded-2xl p-5 text-white shadow-md backface-hidden transition-shadow duration-300 group-hover:shadow-xl';
 
 const accents: Record<SkillAccent, {back: string; glow: string; icon: string; text: string}> = {
   emerald: {
@@ -56,18 +56,18 @@ export const SkillGroup: FC<{skillGroup: SkillGroupType}> = memo(
 
     return (
       <div
-        className="group relative grid [perspective:1200px]"
+        className="group relative grid perspective-distant"
         onPointerEnter={handleEnter}
         onPointerLeave={handleLeave}>
         <div
           className={classNames(
-            'grid transition-transform duration-700 ease-[cubic-bezier(0.34,1.3,0.64,1)] [transform-style:preserve-3d] motion-reduce:transition-none',
-            {'[transform:rotateY(180deg)]': flipped},
+            'grid transition-transform duration-700 ease-[cubic-bezier(0.34,1.3,0.64,1)] transform-3d motion-reduce:transition-none',
+            {'transform-[rotateY(180deg)]': flipped},
           )}>
-          <div className={classNames(faceClass, 'bg-gradient-to-br from-neutral-800 to-neutral-950')}>
+          <div className={classNames(faceClass, 'bg-linear-to-br from-neutral-800 to-neutral-950')}>
             <span
               aria-hidden="true"
-              className={classNames('absolute -right-12 -top-12 h-40 w-40 rounded-full blur-3xl', colors.glow)}
+              className={classNames('absolute -top-12 -right-12 h-40 w-40 rounded-full blur-3xl', colors.glow)}
             />
             <div className="relative flex items-start justify-between">
               <span className={classNames('rounded-xl p-2.5 ring-1', colors.icon)}>
@@ -82,16 +82,16 @@ export const SkillGroup: FC<{skillGroup: SkillGroupType}> = memo(
                 .map(skill => skill.name)
                 .join(', ')}
               {remaining > 0 && (
-                <span className={classNames('whitespace-nowrap font-medium', colors.text)}> +{remaining} more</span>
+                <span className={classNames('font-medium whitespace-nowrap', colors.text)}> +{remaining} more</span>
               )}
             </p>
           </div>
-          <div className={classNames(faceClass, 'bg-gradient-to-br [transform:rotateY(180deg)]', colors.back)}>
+          <div className={classNames(faceClass, 'transform-[rotateY(180deg)] bg-linear-to-br', colors.back)}>
             <Icon
               aria-hidden="true"
               className={classNames(
-                'absolute -bottom-8 -right-8 h-44 w-44 text-white/10 transition-transform duration-1000 ease-out motion-reduce:transition-none',
-                flipped ? 'rotate-0 scale-100' : 'rotate-45 scale-50',
+                'absolute -right-8 -bottom-8 h-44 w-44 text-white/10 transition-transform duration-1000 ease-out motion-reduce:transition-none',
+                flipped ? 'scale-100 rotate-0' : 'scale-50 rotate-45',
               )}
             />
             <p aria-hidden="true" className="relative flex items-center gap-x-2 font-bold">
@@ -120,7 +120,7 @@ export const SkillGroup: FC<{skillGroup: SkillGroupType}> = memo(
         <button
           aria-label={`Flip ${name} card`}
           aria-pressed={pinned}
-          className="absolute inset-0 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+          className="absolute inset-0 rounded-2xl focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
           onClick={handleClick}
           type="button"
         />
