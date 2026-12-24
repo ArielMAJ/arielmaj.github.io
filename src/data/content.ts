@@ -196,7 +196,7 @@ export const projects: Project[] = [
   {
     id: 'edgesimpy',
     title: 'EdgeSimPy.WEB',
-    technologies: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'FastAPI', 'Docker'],
+    technologies: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'FastAPI', 'PostgreSQL', 'Vercel Blob', 'Docker'],
     appUrl: 'https://interface.edgesimpy.artadevs.tech',
     repoUrl: 'https://github.com/ArielMAJ/EdgeSimPy.WEB.Sys',
     image: edgeSimPyImage,
