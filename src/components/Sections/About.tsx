@@ -25,7 +25,7 @@ const About: FC = memo(() => {
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {aboutItems.map(({label, text, Icon}, idx) => (
               <li className="col-span-1 flex items-start gap-x-2" key={idx}>
-                {Icon && <Icon className="h-5 w-5 text-white" />}
+                {Icon && <Icon className="h-5 w-5 shrink-0 text-white" />}
                 <span className="text-sm font-bold text-white">{label}:</span>
                 <span className="text-sm text-gray-300">{text}</span>
               </li>
