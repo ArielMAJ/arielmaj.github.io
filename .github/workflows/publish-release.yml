@@ -1,0 +1,35 @@
+name: Publish release
+
+# Merging a release/x.y.z branch into main publishes that version on GitHub, with its tag
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-release
+
+jobs:
+  publish:
+    name: Publish the release and its tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Publish what is missing
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/publish-releases.sh
