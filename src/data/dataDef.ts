@@ -68,8 +68,13 @@ export interface Skill {
   max?: number;
 }
 
+export type SkillAccent = 'emerald' | 'orange' | 'sky' | 'violet';
+
 export interface SkillGroup {
   name: string;
+  accent: SkillAccent;
+  /** A result or fact that backs the skills up, shown on the back of the card */
+  highlight: string;
   Icon: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
   skills: Skill[];
 }

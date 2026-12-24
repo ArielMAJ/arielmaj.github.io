@@ -118,6 +118,8 @@ export const aboutData: About = {
 export const skills: SkillGroup[] = [
   {
     name: 'AI & Machine Learning',
+    accent: 'orange',
+    highlight: 'Built agents that resolve ~20% of support tickets on their own.',
     Icon: CpuChipIcon,
     skills: [
       {name: 'AI agents'},
@@ -131,6 +133,8 @@ export const skills: SkillGroup[] = [
   },
   {
     name: 'Backend',
+    accent: 'sky',
+    highlight: 'Built payments and lending services for a platform with R$ 5.6 billion in rural credit in 2025.',
     Icon: ServerStackIcon,
     skills: [
       {name: 'Python (FastAPI, Flask)'},
@@ -143,6 +147,8 @@ export const skills: SkillGroup[] = [
   },
   {
     name: 'Architecture',
+    accent: 'violet',
+    highlight: 'Built a Kafka retry pipeline that recovers hundreds of failed payments per month.',
     Icon: CubeTransparentIcon,
     skills: [
       {name: 'Microservices'},
@@ -156,6 +162,8 @@ export const skills: SkillGroup[] = [
   },
   {
     name: 'Databases',
+    accent: 'emerald',
+    highlight: 'Cut a page load from 120s to under 500ms by fixing its queries.',
     Icon: CircleStackIcon,
     skills: [
       {name: 'PostgreSQL'},
@@ -168,6 +176,8 @@ export const skills: SkillGroup[] = [
   },
   {
     name: 'Cloud & DevOps',
+    accent: 'sky',
+    highlight: 'Shipped banking software on AWS and OpenShift at IBM.',
     Icon: CloudIcon,
     skills: [
       {name: 'AWS (SQS, SNS, S3)'},
@@ -184,16 +194,22 @@ export const skills: SkillGroup[] = [
   },
   {
     name: 'Frontend',
+    accent: 'orange',
+    highlight: 'Used all three in the projects below: React, Vue, and Angular.',
     Icon: WindowIcon,
     skills: [{name: 'React (JS/TS)'}, {name: 'Vue (JS/TS)'}, {name: 'Angular'}],
   },
   {
     name: 'Languages',
+    accent: 'emerald',
+    highlight: 'Scored 80/100 on the EF SET English test.',
     Icon: LanguageIcon,
     skills: [{name: 'Portuguese (Native)'}, {name: 'English (C2 Proficient)'}],
   },
   {
     name: 'Certifications',
+    accent: 'violet',
+    highlight: 'Courses from Harvard, the University of Michigan, and Google Cloud.',
     Icon: TrophyIcon,
     skills: [
       {name: "CS50's Introduction to Computer Science"},
