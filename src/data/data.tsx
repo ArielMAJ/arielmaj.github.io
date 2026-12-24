@@ -8,11 +8,9 @@ import {
   CubeTransparentIcon,
   FireIcon,
   FlagIcon,
-  LanguageIcon,
   ScaleIcon,
   ServerStackIcon,
   SparklesIcon,
-  TrophyIcon,
   WindowIcon,
 } from '@heroicons/react/24/outline';
 
@@ -33,6 +31,8 @@ import {
   HomepageMeta,
   PortfolioItem,
   Publication,
+  ResumeHighlight,
+  ResumeList,
   SkillGroup,
   Social,
   TestimonialSection,
@@ -199,26 +199,33 @@ export const skills: SkillGroup[] = [
     Icon: WindowIcon,
     skills: [{name: 'React (JS/TS)'}, {name: 'Vue (JS/TS)'}, {name: 'Angular'}],
   },
+];
+
+/** The rest of the resume that fits in a line */
+export const resumeLists: ResumeList[] = [
+  {title: 'Languages', items: ['Portuguese (native)', 'English (C2, 80/100 on the EF SET test)']},
   {
-    name: 'Languages',
-    accent: 'emerald',
-    highlight: 'Scored 80/100 on the EF SET English test.',
-    Icon: LanguageIcon,
-    skills: [{name: 'Portuguese (Native)'}, {name: 'English (C2 Proficient)'}],
-  },
-  {
-    name: 'Certifications',
-    accent: 'violet',
-    highlight: 'Courses from Harvard, the University of Michigan, and Google Cloud.',
-    Icon: TrophyIcon,
-    skills: [
-      {name: "CS50's Introduction to Computer Science"},
-      {name: 'Python 3 Programming Specialization'},
-      {name: 'Python for Everybody Specialization'},
-      {name: 'Launching into Machine Learning'},
-      {name: 'EF SET English Certificate (C2)'},
+    title: 'Certifications',
+    items: [
+      "CS50's Introduction to Computer Science (Harvard)",
+      'Python 3 Programming (University of Michigan)',
+      'Python for Everybody (University of Michigan)',
+      'Launching into Machine Learning (Google Cloud)',
     ],
   },
+];
+
+export const resumeFile = '/Ariel_Menezes_Resume.pdf';
+
+/** The numbers that a recruiter should see first */
+export const resumeHighlights: ResumeHighlight[] = [
+  {value: '~20%', label: 'of support tickets resolved by the AI agents I built', source: 'Solfácil'},
+  {
+    value: 'Up to 900x faster',
+    label: 'database queries, cutting a page load from 120s to under 0.5s',
+    source: 'Certisign',
+  },
+  {value: '7 engineers', label: 'in the team I technically led for a major bank', source: 'IBM'},
 ];
 
 /**
@@ -372,7 +379,8 @@ export const education: TimelineItem[] = [
 export const experience: TimelineItem[] = [
   {
     date: 'Aug 2026 - Present',
-    location: 'Certisign',
+    location: 'Certisign - São Paulo, Brazil',
+    technologies: ['SQL', 'Google Cloud'],
     title: 'Software Engineer',
     content: (
       <ul>
@@ -381,15 +389,16 @@ export const experience: TimelineItem[] = [
           system with high-availability and compliance requirements.
         </li>
         <li>
-          Cut document search page load <strong>from 120s to under 500ms</strong> by replacing in-memory loads and N+1
-          queries with filtered database queries.
+          Cut document search page load <strong>from 120s to under 500ms</strong>, with the main query{' '}
+          <strong>~900x faster</strong>, by replacing in-memory loads and N+1 queries with filtered database queries.
         </li>
       </ul>
     ),
   },
   {
-    date: '2024 - Present',
+    date: 'Feb 2024 - Present',
     location: 'SENAI CIMATEC University - Salvador, Brazil',
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'MongoDB', 'Docker', 'Kubernetes', 'AWS'],
     title: 'Professor',
     content: (
       <ul>
@@ -404,14 +413,15 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: '2025 - Aug 2026',
+    date: 'Jan 2025 - Aug 2026',
     location: 'IBM - São Paulo, Brazil (Remote)',
+    technologies: ['Java', 'Spring Boot', 'Node.js', 'React', 'AWS', 'IBM Cloud', 'OpenShift'],
     title: 'Software Engineer',
     content: (
       <ul>
         <li>
-          Consultant for a <strong>major Brazilian bank</strong>, shaping solutions with architects and product teams
-          and building them with Java, Node.js, and React on AWS and OpenShift.
+          Consultant for a <strong>major Brazilian bank</strong>, shaping solutions with architects and product teams,
+          then building them.
         </li>
         <li>
           Technically led a <strong>7-engineer team</strong>, driving architectural decisions, code review standards,
@@ -425,8 +435,9 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: '2023 - 2025',
+    date: 'May 2023 - Jan 2025',
     location: 'Solfácil - São Paulo, Brazil (Remote)',
+    technologies: ['Python', 'FastAPI', 'Flask', 'LLM APIs', 'Kafka', 'Elixir', 'Vue', 'PostgreSQL', 'AWS'],
     title: 'Software Engineer',
     content: (
       <ul>
@@ -447,8 +458,9 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: '2021 - 2023',
+    date: 'Mar 2021 - May 2023',
     location: 'Federal University of Bahia (UFBA) - Salvador, Brazil',
+    technologies: ['Python', 'TensorFlow', 'Keras', 'OpenCV'],
     title: 'AI Researcher (full-time)',
     content: (
       <ul>

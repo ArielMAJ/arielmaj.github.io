@@ -122,6 +122,18 @@ export interface TimelineItem {
   location: string;
   title: string;
   content: JSX.Element;
+  technologies?: string[];
+}
+
+export interface ResumeHighlight {
+  value: string;
+  label: string;
+  source: string;
+}
+
+export interface ResumeList {
+  title: string;
+  items: string[];
 }
 
 /**

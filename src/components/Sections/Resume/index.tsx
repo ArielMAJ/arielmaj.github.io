@@ -1,7 +1,8 @@
 import {FC, memo} from 'react';
 
-import {education, experience, SectionId, skills} from '../../../data/data';
+import {education, experience, resumeLists, SectionId, skills} from '../../../data/data';
 import Section from '../../Layout/Section';
+import Highlights from './Highlights';
 import ResumeSection from './ResumeSection';
 import {SkillGroup} from './Skills';
 import TimelineItem from './TimelineItem';
@@ -9,6 +10,7 @@ import TimelineItem from './TimelineItem';
 const Resume: FC = memo(() => {
   return (
     <Section className="bg-neutral-100" sectionId={SectionId.Resume}>
+      <Highlights />
       <div className="flex flex-col divide-y-2 divide-neutral-300">
         <ResumeSection title="Work">
           {experience.map((item, index) => (
@@ -27,6 +29,15 @@ const Resume: FC = memo(() => {
             ))}
           </div>
         </ResumeSection>
+        {resumeLists.map(({title, items}) => (
+          <ResumeSection key={title} title={title}>
+            <ul className="flex flex-col gap-y-1 text-neutral-700">
+              {items.map(item => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </ResumeSection>
+        ))}
       </div>
     </Section>
   );
