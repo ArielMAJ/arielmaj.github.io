@@ -6,10 +6,12 @@ import {FC, memo, useCallback, useEffect, useState} from 'react';
 
 import {NavSectionId, navSections, SectionId} from '../../data/content';
 import {useCurrentSection} from '../../hooks/useCurrentSection';
+import {useSmoothScroll} from '../../hooks/useSmoothScroll';
 import Preferences from '../Preferences';
 
 const Header: FC = memo(() => {
   const currentSection = useCurrentSection(navSections);
+  useSmoothScroll();
 
   return (
     <>

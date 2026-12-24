@@ -91,8 +91,12 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
-    scroll-behavior: smooth !important;
     height: 100vh;
+  }
+
+  /* Set by useSmoothScroll once the page has loaded */
+  html[data-smooth-scroll] {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -121,8 +125,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto !important;
+    html[data-smooth-scroll] {
+      scroll-behavior: auto;
     }
   }
 }
