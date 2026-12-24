@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "title": "Ariel Menezes | Software Engineer",
+    "jobTitle": "Software Engineer",
+    "description": "Software Engineer and AI researcher with over five years of experience, building backend systems and AI agents for banking and fintech. Ph.D. student at UFBA and professor at SENAI CIMATEC."
+  },
+  "nav": {
+    "about": "about",
+    "resume": "resume",
+    "portfolio": "portfolio",
+    "publications": "publications",
+    "contact": "contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "theme": "Switch between light and dark mode"
+  },
+  "hero": {
+    "title": "I'm Ariel Menezes.",
+    "description": "<b>Software Engineer</b> and AI researcher with over five years of experience, taking <b>AI agents</b> and <b>backend systems</b> from requirements to production in banking and fintech. I also teach Computing at university and research multi-agent systems as a Computer Science Ph.D. student.",
+    "experience": "Experience",
+    "contact": "Contact",
+    "scroll": "Scroll to About"
+  },
+  "about": {
+    "title": "About me",
+    "description": "I build backend and AI systems that solve everyday business problems. At a fintech, I built an agentic system that resolves about 20% of support tickets on its own. At IBM, I worked as a consultant for a major Brazilian bank and technically led a team of seven engineers. I like joining a problem early, talking to the people who have it, and staying with the solution until it runs reliably in production.",
+    "facts": {
+      "nationality": {
+        "label": "Nationality",
+        "text": "Brazilian"
+      },
+      "interests": {
+        "label": "Interests",
+        "text": "AI agents, distributed systems, backend architecture"
+      },
+      "study": {
+        "label": "Study",
+        "text": "Ph.D. in Computer Science, UFBA"
+      },
+      "employment": {
+        "label": "Employment",
+        "text": "Engineer at Certisign and professor at SENAI CIMATEC"
+      }
+    }
+  },
+  "resume": {
+    "download": "Download resume (PDF)",
+    "present": "Present",
+    "technologies": "Technologies",
+    "work": "Work",
+    "education": "Education",
+    "skills": "Skills",
+    "languages": "Languages",
+    "certifications": "Certifications",
+    "highlights": {
+      "tickets": {
+        "value": "~20%",
+        "label": "of support tickets resolved by the AI agents I built"
+      },
+      "queries": {
+        "value": "Up to 900x faster",
+        "label": "database queries, cutting a page load from 120s to under 0.5s"
+      },
+      "team": {
+        "value": "7 engineers",
+        "label": "in the team I technically led for a major bank"
+      }
+    },
+    "jobs": {
+      "certisign": {
+        "title": "Software Engineer",
+        "place": "Certisign - São Paulo, Brazil",
+        "incidents": "Investigate and fix the root causes of incidents, bugs, and performance bottlenecks in a customer-facing system with high-availability and compliance requirements.",
+        "pageLoad": "Cut document search page load <b>from 120s to under 500ms</b>, with the main query <b>~900x faster</b>, by replacing in-memory loads and N+1 queries with filtered database queries."
+      },
+      "senai": {
+        "title": "Professor",
+        "place": "SENAI CIMATEC University - Salvador, Brazil",
+        "courses": "Teach undergraduate courses in Artificial Intelligence, Web Development, Operations, Cloud, and Security.",
+        "teams": "Guided <b>more than five student teams</b> delivering production applications for industry partners such as Ford Motor Company Brasil, from requirements to deployment."
+      },
+      "ibm": {
+        "title": "Software Engineer",
+        "place": "IBM - São Paulo, Brazil (Remote)",
+        "consultant": "Consultant for a <b>major Brazilian bank</b>, shaping solutions with architects and product teams, then building them.",
+        "lead": "Technically led a <b>7-engineer team</b>, driving architectural decisions, code review standards, and pair programming.",
+        "payments": "Built event-driven payments and lending services on a platform that originated <b>R$ 5.6 billion</b> in rural credit in 2025, including idempotent REST APIs and backoff-based retry pipelines."
+      },
+      "solfacil": {
+        "title": "Software Engineer",
+        "place": "Solfácil - São Paulo, Brazil (Remote)",
+        "agents": "Built an agentic AI system that routes support tickets to specialized agents, which resolve them, diagnose the root cause, or answer from live data. It resolves <b>~20% of tickets automatically</b> and speeds up ~40% more.",
+        "workers": "Created self-healing workers for legacy-system failures; combined with the AI automation, they cut manual ticket volume by <b>~30%</b>.",
+        "retries": "Automated failed-payment recovery with an idempotent Kafka retry pipeline, recovering <b>hundreds of payments per month</b> without duplicates."
+      },
+      "ufba": {
+        "title": "AI Researcher (full-time)",
+        "place": "Federal University of Bahia (UFBA) - Salvador, Brazil",
+        "models": "Built datasets and trained and deployed <b>computer vision models</b> for public health and public transportation in Brazil.",
+        "myeloma": "Co-authored a deep learning model and dataset supporting multiple myeloma diagnosis, published in <b>Scientific Reports</b>.",
+        "mentoring": "Mentored peers and worked as a teaching assistant."
+      }
+    },
+    "degrees": {
+      "phd": {
+        "title": "Ph.D. in Computer Science",
+        "place": "Federal University of Bahia (UFBA)",
+        "description": "Researching <b>multi-agent systems</b> for distributed decision making, with a focus on placing and migrating services in edge computing environments."
+      },
+      "masters": {
+        "title": "Master's in Computer Science",
+        "place": "Federal University of Bahia (UFBA)",
+        "description": "Applied research in Machine Learning and Computer Vision, with projects and publications covering <b>classification, object detection, and recognition</b>."
+      },
+      "bachelors": {
+        "title": "Bachelor's in Electrical Engineering",
+        "place": "Salvador University (UNIFACS)",
+        "description": "Where I started programming, from C and microcontrollers to Python. For my final project I built a <b>Convolutional Neural Network</b> from scratch to classify panoramic dental radiographs, covering the full pipeline from data collection to evaluation."
+      }
+    },
+    "languageList": {
+      "portuguese": "Portuguese (native)",
+      "english": "English (C2, 80/100 on the EF SET test)"
+    }
+  },
+  "skills": {
+    "flip": "Flip {name} card",
+    "more": "+{count} more",
+    "groups": {
+      "ai": {
+        "name": "AI & Machine Learning",
+        "highlight": "Built agents that resolve ~20% of support tickets on their own."
+      },
+      "backend": {
+        "name": "Backend",
+        "highlight": "Built payments and lending services for a platform with R$ 5.6 billion in rural credit in 2025."
+      },
+      "architecture": {
+        "name": "Architecture",
+        "highlight": "Built a Kafka retry pipeline that recovers hundreds of failed payments per month."
+      },
+      "databases": {
+        "name": "Databases",
+        "highlight": "Cut a page load from 120s to under 500ms by fixing its queries."
+      },
+      "cloud": {
+        "name": "Cloud & DevOps",
+        "highlight": "Shipped banking software on AWS and OpenShift at IBM."
+      },
+      "frontend": {
+        "name": "Frontend",
+        "highlight": "Used all three in the projects below: React, Vue, and Angular."
+      }
+    },
+    "terms": {
+      "agents": "AI agents",
+      "llm": "LLM API integration",
+      "workflows": "Agentic workflows",
+      "multiAgent": "Multi-agent systems",
+      "vision": "Computer vision",
+      "rest": "REST APIs",
+      "microservices": "Microservices",
+      "microfrontends": "Microfrontends",
+      "eventDriven": "Event-driven systems",
+      "patterns": "SOLID & Design Patterns"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "open": "Open app",
+    "source": "Source code",
+    "sourceOf": "{title} source code on GitHub",
+    "newTab": "Open in new tab",
+    "close": "Close",
+    "loading": "Loading {title}...",
+    "items": {
+      "edgesimpy": "A microservices platform for configuring, running, and visualizing Edge Computing simulations, built around the EdgeSimPy simulator.",
+      "finances": "A web app to help you keep track of your expenses.",
+      "ghviz": "Search GitHub accounts and explore their data, such as the share of template repositories a user has."
+    }
+  },
+  "publications": {
+    "title": "Publications",
+    "inShort": "In short.",
+    "read": "Read paper",
+    "readOf": "Read paper: {title}",
+    "items": {
+      "ignis": {
+        "shortTitle": "IGNIS",
+        "summary": "Applications that need fast answers struggle with distant clouds. IGNIS is a decentralized system of autonomous agents that cooperate to decide where each service runs at the network edge, and when it should move.",
+        "value": "8.7x",
+        "label": "lower average latency",
+        "text": "The best case in simulations with the cloud available. IGNIS also broke fewer response-time limits than Thea and Tetris, the two state-of-the-art strategies it was benchmarked against."
+      },
+      "myeloma": {
+        "shortTitle": "Multiple myeloma diagnosis",
+        "summary": "Multiple myeloma is a blood cancer that specialists look for in images of bone marrow. We built a dataset labeled by cell and a deep learning model that finds the plasma cells for them.",
+        "value": "3,822",
+        "label": "labeled cells in 512 images",
+        "text": "The new dataset was used to train a YOLOv7 model, which reached an average F1 score of 0.81 in 10-fold cross-validation."
+      },
+      "ethics": {
+        "shortTitle": "Ethics of AI",
+        "summary": "We tested whether face detection models work equally well for everyone, using images from a real system that prevents fraud on public transportation in Salvador, Brazil.",
+        "value": "1,038",
+        "label": "real-world images in a fairness audit",
+        "text": "Specialists labeled the images, and statistical tests compared YOLO, MTCNN, and ResNet across demographic groups. Accuracy was not equal for everyone, which shows why AI systems need fairness checks before they are deployed."
+      }
+    },
+    "topics": {
+      "multiAgent": "Multi-agent systems",
+      "edge": "Edge computing",
+      "cities": "Smart cities",
+      "deepLearning": "Deep learning",
+      "healthcare": "Healthcare",
+      "dataset": "New dataset",
+      "ethics": "AI ethics",
+      "vision": "Computer vision",
+      "fairness": "Fairness"
+    }
+  },
+  "contact": {
+    "title": "Get in touch!",
+    "description": "If you have any questions or would like to work together on something interesting, feel free to send me a message.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send Message",
+    "hint": "This opens your email app with the message ready to send.",
+    "subject": "Portfolio contact from {name}"
+  },
+  "footer": {
+    "top": "Back to top",
+    "copyright": "© Copyright {year} Ariel Menezes"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page doesn't exist, or it has moved.",
+    "home": "Go to the home page"
+  }
+}

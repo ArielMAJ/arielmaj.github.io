@@ -1,5 +1,8 @@
+'use client';
+
 import {ArrowPathIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
+import {useTranslations} from 'next-intl';
 import {FC, memo, MouseEvent, PointerEvent, ReactNode, useCallback, useState} from 'react';
 
 const faceClass =
@@ -22,6 +25,7 @@ interface FlipCardProps {
  */
 const FlipCard: FC<FlipCardProps> = memo(
   ({label, front, frontClassName, back, backClassName, iconClassName = 'text-neutral-400'}) => {
+    const t = useTranslations('skills');
     const [hovered, setHovered] = useState(false);
     const [pinned, setPinned] = useState(false);
     const flipped = hovered || pinned;
@@ -58,7 +62,7 @@ const FlipCard: FC<FlipCardProps> = memo(
         </div>
         {/* Only for the keyboard and screen readers. The icons are on the faces, so they turn with the card */}
         <button
-          aria-label={`Flip ${label} card`}
+          aria-label={t('flip', {name: label})}
           aria-pressed={pinned}
           className="absolute top-3 right-3 h-8 w-8 cursor-pointer rounded-full focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-500"
           type="button"

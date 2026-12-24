@@ -1,4 +1,4 @@
-import {Accent} from '../data/dataDef';
+import {Accent} from '../data/types';
 
 export const accents: Record<Accent, {back: string; glow: string; icon: string; text: string}> = {
   emerald: {
