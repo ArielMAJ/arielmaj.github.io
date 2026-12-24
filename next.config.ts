@@ -1,11 +1,12 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type {NextConfig} from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+const nextConfig: NextConfig = {
   // These two stop `next dev` from writing an AGENTS.md file
   agentRules: false,
   experimental: {agentUpgrade: false},
-  pageExtensions: ['tsx', 'mdx', 'ts'],
   poweredByHeader: false,
   reactStrictMode: true,
 };
 
-module.exports = nextConfig;
+export default createNextIntlPlugin()(nextConfig);

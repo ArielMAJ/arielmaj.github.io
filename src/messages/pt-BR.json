@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "title": "Ariel Menezes | Engenheiro de Software",
+    "jobTitle": "Engenheiro de Software",
+    "description": "Engenheiro de Software e pesquisador de IA com mais de cinco anos de experiência, criando sistemas de backend e agentes de IA para bancos e fintechs. Doutorando na UFBA e professor no SENAI CIMATEC."
+  },
+  "nav": {
+    "about": "sobre",
+    "resume": "currículo",
+    "portfolio": "projetos",
+    "publications": "publicações",
+    "contact": "contato",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "language": "Idioma",
+    "theme": "Alternar entre modo claro e escuro"
+  },
+  "hero": {
+    "title": "Sou Ariel Menezes.",
+    "description": "<b>Engenheiro de Software</b> e pesquisador de IA com mais de cinco anos de experiência, levando <b>agentes de IA</b> e <b>sistemas de backend</b> dos requisitos à produção em bancos e fintechs. Também sou professor universitário de Computação e pesquiso sistemas multiagentes no doutorado em Ciência da Computação.",
+    "experience": "Experiência",
+    "contact": "Contato",
+    "scroll": "Ir para Sobre"
+  },
+  "about": {
+    "title": "Sobre mim",
+    "description": "Crio sistemas de backend e de IA que resolvem problemas do dia a dia dos negócios. Em uma fintech, criei um sistema de agentes que resolve cerca de 20% dos chamados de suporte sozinho. Na IBM, atuei como consultor de um grande banco brasileiro e fui líder técnico de um time de sete engenheiros. Gosto de entrar cedo no problema, conversar com quem convive com ele e acompanhar a solução até que ela funcione de forma confiável em produção.",
+    "facts": {
+      "nationality": {
+        "label": "Nacionalidade",
+        "text": "Brasileiro"
+      },
+      "interests": {
+        "label": "Interesses",
+        "text": "Agentes de IA, sistemas distribuídos, arquitetura de backend"
+      },
+      "study": {
+        "label": "Formação",
+        "text": "Doutorado em Ciência da Computação, UFBA"
+      },
+      "employment": {
+        "label": "Trabalho",
+        "text": "Engenheiro na Certisign e professor no SENAI CIMATEC"
+      }
+    }
+  },
+  "resume": {
+    "download": "Baixar currículo (PDF em inglês)",
+    "present": "Atual",
+    "technologies": "Tecnologias",
+    "work": "Experiência",
+    "education": "Formação",
+    "skills": "Habilidades",
+    "languages": "Idiomas",
+    "certifications": "Certificações",
+    "highlights": {
+      "tickets": {
+        "value": "~20%",
+        "label": "dos chamados de suporte resolvidos pelos agentes de IA que criei"
+      },
+      "queries": {
+        "value": "Até 900x mais rápidas",
+        "label": "consultas ao banco, reduzindo o carregamento de uma página de 120s para menos de 0,5s"
+      },
+      "team": {
+        "value": "7 engenheiros",
+        "label": "no time de um grande banco em que fui líder técnico"
+      }
+    },
+    "jobs": {
+      "certisign": {
+        "title": "Engenheiro de Software",
+        "place": "Certisign - São Paulo, Brasil",
+        "incidents": "Investigo e corrijo as causas raiz de incidentes, bugs e gargalos de desempenho em um sistema usado por clientes, com requisitos de alta disponibilidade e conformidade.",
+        "pageLoad": "Reduzi o carregamento da busca de documentos <b>de 120s para menos de 500ms</b>, com a consulta principal <b>~900x mais rápida</b>, trocando cargas em memória e consultas N+1 por consultas filtradas no banco de dados."
+      },
+      "senai": {
+        "title": "Professor",
+        "place": "Universidade SENAI CIMATEC - Salvador, Brasil",
+        "courses": "Dou aulas na graduação sobre Inteligência Artificial, Desenvolvimento Web, Operações, Nuvem e Segurança.",
+        "teams": "Orientei <b>mais de cinco equipes de estudantes</b> na entrega de aplicações em produção para parceiros da indústria, como a Ford Motor Company Brasil, dos requisitos à implantação."
+      },
+      "ibm": {
+        "title": "Engenheiro de Software",
+        "place": "IBM - São Paulo, Brasil (Remoto)",
+        "consultant": "Consultor de um <b>grande banco brasileiro</b>, definindo soluções com arquitetos e times de produto e depois as desenvolvendo.",
+        "lead": "Fui líder técnico de um <b>time de 7 engenheiros</b>, conduzindo decisões de arquitetura, padrões de revisão de código e programação em par.",
+        "payments": "Desenvolvi serviços de pagamentos e crédito orientados a eventos em uma plataforma que originou <b>R$ 5,6 bilhões</b> em crédito rural em 2025, incluindo APIs REST idempotentes e fluxos de retentativa com backoff."
+      },
+      "solfacil": {
+        "title": "Engenheiro de Software",
+        "place": "Solfácil - São Paulo, Brasil (Remoto)",
+        "agents": "Criei um sistema de agentes de IA que encaminha os chamados de suporte a agentes especializados, que os resolvem, diagnosticam a causa raiz ou respondem com dados em tempo real. Ele resolve <b>~20% dos chamados automaticamente</b> e acelera outros ~40%.",
+        "workers": "Criei workers que corrigem sozinhos as falhas de sistemas legados; junto com a automação de IA, eles reduziram o volume de chamados manuais em <b>~30%</b>.",
+        "retries": "Automatizei a recuperação de pagamentos com falha usando um fluxo de retentativas idempotente com Kafka, recuperando <b>centenas de pagamentos por mês</b> sem duplicidade."
+      },
+      "ufba": {
+        "title": "Pesquisador de IA (tempo integral)",
+        "place": "Universidade Federal da Bahia (UFBA) - Salvador, Brasil",
+        "models": "Construí bases de dados e treinei e implantei <b>modelos de visão computacional</b> para a saúde pública e o transporte público no Brasil.",
+        "myeloma": "Coautor de um modelo de aprendizado profundo e de uma base de dados que apoiam o diagnóstico de mieloma múltiplo, publicados na <b>Scientific Reports</b>.",
+        "mentoring": "Orientei colegas e atuei como monitor em disciplinas."
+      }
+    },
+    "degrees": {
+      "phd": {
+        "title": "Doutorado em Ciência da Computação",
+        "place": "Universidade Federal da Bahia (UFBA)",
+        "description": "Pesquiso <b>sistemas multiagentes</b> para a tomada de decisão distribuída, com foco no posicionamento e na migração de serviços em ambientes de computação de borda."
+      },
+      "masters": {
+        "title": "Mestrado em Ciência da Computação",
+        "place": "Universidade Federal da Bahia (UFBA)",
+        "description": "Pesquisa aplicada em Aprendizado de Máquina e Visão Computacional, com projetos e publicações sobre <b>classificação, detecção de objetos e reconhecimento</b>."
+      },
+      "bachelors": {
+        "title": "Bacharelado em Engenharia Elétrica",
+        "place": "Universidade Salvador (UNIFACS)",
+        "description": "Onde comecei a programar, de C e microcontroladores a Python. No projeto final, construí do zero uma <b>Rede Neural Convolucional</b> para classificar radiografias odontológicas panorâmicas, cobrindo todo o processo, da coleta de dados à avaliação."
+      }
+    },
+    "languageList": {
+      "portuguese": "Português (nativo)",
+      "english": "Inglês (C2, 80/100 no teste EF SET)"
+    }
+  },
+  "skills": {
+    "flip": "Virar o cartão {name}",
+    "more": "+{count}",
+    "groups": {
+      "ai": {
+        "name": "IA e Aprendizado de Máquina",
+        "highlight": "Criei agentes que resolvem sozinhos ~20% dos chamados de suporte."
+      },
+      "backend": {
+        "name": "Backend",
+        "highlight": "Desenvolvi serviços de pagamentos e crédito para uma plataforma com R$ 5,6 bilhões em crédito rural em 2025."
+      },
+      "architecture": {
+        "name": "Arquitetura",
+        "highlight": "Criei um fluxo de retentativas com Kafka que recupera centenas de pagamentos com falha por mês."
+      },
+      "databases": {
+        "name": "Bancos de dados",
+        "highlight": "Reduzi o carregamento de uma página de 120s para menos de 500ms corrigindo as consultas."
+      },
+      "cloud": {
+        "name": "Nuvem e DevOps",
+        "highlight": "Entreguei software bancário em AWS e OpenShift na IBM."
+      },
+      "frontend": {
+        "name": "Frontend",
+        "highlight": "Usei os três nos projetos abaixo: React, Vue e Angular."
+      }
+    },
+    "terms": {
+      "agents": "Agentes de IA",
+      "llm": "Integração com APIs de LLM",
+      "workflows": "Fluxos com agentes",
+      "multiAgent": "Sistemas multiagentes",
+      "vision": "Visão computacional",
+      "rest": "APIs REST",
+      "microservices": "Microsserviços",
+      "microfrontends": "Microfrontends",
+      "eventDriven": "Sistemas orientados a eventos",
+      "patterns": "SOLID e padrões de projeto"
+    }
+  },
+  "projects": {
+    "title": "Projetos",
+    "open": "Abrir app",
+    "source": "Código-fonte",
+    "sourceOf": "Código-fonte de {title} no GitHub",
+    "newTab": "Abrir em nova aba",
+    "close": "Fechar",
+    "loading": "Carregando {title}...",
+    "items": {
+      "edgesimpy": "Uma plataforma de microsserviços para configurar, executar e visualizar simulações de computação de borda, construída em torno do simulador EdgeSimPy.",
+      "finances": "Um app web para ajudar você a acompanhar seus gastos.",
+      "ghviz": "Busque contas do GitHub e explore seus dados, como a proporção de repositórios que são modelos."
+    }
+  },
+  "publications": {
+    "title": "Publicações",
+    "inShort": "Em resumo.",
+    "read": "Ler artigo",
+    "readOf": "Ler artigo: {title}",
+    "items": {
+      "ignis": {
+        "shortTitle": "IGNIS",
+        "summary": "Aplicações que precisam de respostas rápidas sofrem com nuvens distantes. O IGNIS é um sistema descentralizado de agentes autônomos que cooperam para decidir onde cada serviço roda na borda da rede e quando ele deve se mover.",
+        "value": "8,7x",
+        "label": "menos latência média",
+        "text": "O melhor caso em simulações com a nuvem disponível. O IGNIS também violou menos limites de tempo de resposta que o Thea e o Tetris, as duas estratégias do estado da arte com que foi comparado."
+      },
+      "myeloma": {
+        "shortTitle": "Diagnóstico de mieloma múltiplo",
+        "summary": "O mieloma múltiplo é um câncer do sangue que especialistas procuram em imagens da medula óssea. Construímos uma base de dados com cada célula rotulada e um modelo de aprendizado profundo que encontra os plasmócitos para eles.",
+        "value": "3.822",
+        "label": "células rotuladas em 512 imagens",
+        "text": "A nova base de dados foi usada para treinar um modelo YOLOv7, que alcançou F1-score médio de 0,81 na validação cruzada com 10 partições."
+      },
+      "ethics": {
+        "shortTitle": "Ética em IA",
+        "summary": "Testamos se modelos de detecção de rostos funcionam igualmente bem para todas as pessoas, usando imagens de um sistema real que previne fraudes no transporte público de Salvador.",
+        "value": "1.038",
+        "label": "imagens reais em uma auditoria de equidade",
+        "text": "Especialistas rotularam as imagens, e testes estatísticos compararam YOLO, MTCNN e ResNet entre grupos demográficos. A precisão não foi igual para todos, o que mostra por que sistemas de IA precisam de verificações de equidade antes de serem implantados."
+      }
+    },
+    "topics": {
+      "multiAgent": "Sistemas multiagentes",
+      "edge": "Computação de borda",
+      "cities": "Cidades inteligentes",
+      "deepLearning": "Aprendizado profundo",
+      "healthcare": "Saúde",
+      "dataset": "Nova base de dados",
+      "ethics": "Ética em IA",
+      "vision": "Visão computacional",
+      "fairness": "Equidade"
+    }
+  },
+  "contact": {
+    "title": "Vamos conversar!",
+    "description": "Se tiver alguma dúvida ou quiser trabalhar comigo em algo interessante, fique à vontade para me mandar uma mensagem.",
+    "name": "Nome",
+    "email": "E-mail",
+    "message": "Mensagem",
+    "send": "Enviar mensagem",
+    "hint": "Isto abre o seu app de e-mail com a mensagem pronta para enviar.",
+    "subject": "Contato pelo portfólio de {name}"
+  },
+  "footer": {
+    "top": "Voltar ao topo",
+    "copyright": "© Copyright {year} Ariel Menezes"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "description": "Esta página não existe ou mudou de endereço.",
+    "home": "Ir para a página inicial"
+  }
+}

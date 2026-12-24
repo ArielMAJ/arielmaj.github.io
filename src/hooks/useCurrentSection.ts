@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 
-import {SectionId} from '../data/data';
+import {SectionId} from '../data/content';
 
 /** How far down the screen a section has to reach to become the current one */
 const READING_LINE = 0.3;
