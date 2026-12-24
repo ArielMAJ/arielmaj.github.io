@@ -382,17 +382,6 @@ export const experience: TimelineItem[] = [
   {
     date: 'Aug 2026 - Present',
     location: 'Certisign - São Paulo, Brazil',
-    technologies: [
-      'C#',
-      'SQL Server',
-      'Google Cloud',
-      'Pub/Sub',
-      'RabbitMQ',
-      'Redis',
-      'React',
-      'Angular',
-      'Playwright',
-    ],
     title: 'Software Engineer',
     content: (
       <ul>
@@ -403,10 +392,6 @@ export const experience: TimelineItem[] = [
         <li>
           Cut document search page load <strong>from 120s to under 500ms</strong>, with the main query{' '}
           <strong>~900x faster</strong>, by replacing in-memory loads and N+1 queries with filtered database queries.
-        </li>
-        <li>
-          Work across the stack, from React and Angular interfaces to <strong>event-driven services</strong> on Google
-          Cloud, using Cloud Functions, Pub/Sub, and Cloud Storage.
         </li>
       </ul>
     ),
