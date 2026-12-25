@@ -12,6 +12,8 @@ yarn compile  # checks the types
 yarn build
 ```
 
+How the parts fit together: [docs/architecture.md](docs/architecture.md).
+
 ## Languages
 
 English (`/`), Brazilian Portuguese (`/pt`) and Spanish (`/es`), with [next-intl](https://next-intl.dev). The site
