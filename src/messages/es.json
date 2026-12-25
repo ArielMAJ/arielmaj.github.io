@@ -176,6 +176,7 @@
     "loading": "Cargando {title}...",
     "items": {
       "edgesimpy": "Una plataforma de microservicios para configurar, ejecutar y visualizar simulaciones de computación en el borde, construida en torno al simulador EdgeSimPy.",
+      "gestao": "Las pequeñas empresas controlan sus servicios, gastos y precios, con formularios que cada una configura. La IA los completa a partir de una foto del cuaderno, y una persona confirma.",
       "finances": "Una app web para ayudarte a llevar el control de tus gastos.",
       "ghviz": "Busca cuentas de GitHub y explora sus datos, como la proporción de repositorios que son plantillas."
     }

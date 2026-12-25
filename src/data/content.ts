@@ -16,6 +16,7 @@ import {
 
 import edgeSimPyImage from '../images/portfolio/edgesimpy-web.png';
 import financesImage from '../images/portfolio/finances-manager.png';
+import gestaoImage from '../images/portfolio/gestao.png';
 import gitHubImage from '../images/portfolio/github-visualization.png';
 import type {Degree, Fact, Highlight, Job, Project, Publication, SkillGroup} from './types';
 
@@ -200,6 +201,15 @@ export const projects: Project[] = [
     appUrl: 'https://interface.edgesimpy.artadevs.tech',
     repoUrl: 'https://github.com/ArielMAJ/EdgeSimPy.WEB.Sys',
     image: edgeSimPyImage,
+  },
+  {
+    id: 'gestao',
+    title: 'ARTA Gestão de Serviços',
+    technologies: ['React Native', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'Gemini', 'MCP'],
+    // Its own address is https://gestao.artadevs.tech, which doesn't open yet
+    appUrl: 'https://arta-gestao-web.vercel.app',
+    repoUrl: 'https://github.com/ArielMAJ/ARTA.Gestao.Sys',
+    image: gestaoImage,
   },
   {
     id: 'finances',

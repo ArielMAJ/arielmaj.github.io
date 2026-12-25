@@ -25,7 +25,7 @@ const Portfolio: FC = memo(() => {
     <Section className="charcoal bg-surface" sectionId={SectionId.Portfolio}>
       <div className="flex flex-col gap-y-8">
         <h2 className="self-center text-center text-2xl font-bold text-heading">{t('title')}</h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map(project => (
             <ProjectCard key={project.id} onOpen={setOpenProject} project={project} />
           ))}
@@ -65,7 +65,7 @@ const ProjectCard: FC<{project: Project; onOpen: (project: OpenProject) => void}
           alt=""
           className="aspect-video w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105"
           placeholder="blur"
-          sizes="(min-width: 1024px) 325px, (min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 500px, (min-width: 768px) 50vw, 100vw"
           src={image}
         />
         <span
