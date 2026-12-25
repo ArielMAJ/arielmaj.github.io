@@ -176,7 +176,7 @@
     "loading": "Loading {title}...",
     "items": {
       "edgesimpy": "A microservices platform for configuring, running, and visualizing Edge Computing simulations, built around the EdgeSimPy simulator.",
-      "gestao": "Small companies keep track of their services, expenses and prices, with forms that each one sets up. AI fills them in from a photo of the notebook, and a person confirms.",
+      "gestao": "An AI agent that does the paperwork of small service companies. It turns notebook photos, voice messages and plain requests into priced records, checks the math, and leaves the final word to a person. Claude and Gemini can connect to it through MCP.",
       "finances": "A web app to help you keep track of your expenses.",
       "ghviz": "Search GitHub accounts and explore their data, such as the share of template repositories a user has."
     }

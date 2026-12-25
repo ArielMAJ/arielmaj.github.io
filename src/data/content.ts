@@ -195,21 +195,20 @@ export const certifications = [
 
 export const projects: Project[] = [
   {
+    id: 'gestao',
+    title: 'ARTA Gestão de Serviços',
+    technologies: ['Agentic AI', 'MCP', 'Gemini', 'FastAPI', 'PostgreSQL', 'Redis', 'React Native', 'TypeScript'],
+    appUrl: 'https://gestao.artadevs.tech',
+    repoUrl: 'https://github.com/ArielMAJ/ARTA.Gestao.Sys',
+    image: gestaoImage,
+  },
+  {
     id: 'edgesimpy',
     title: 'EdgeSimPy.WEB',
     technologies: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'FastAPI', 'PostgreSQL', 'Vercel Blob', 'Docker'],
     appUrl: 'https://interface.edgesimpy.artadevs.tech',
     repoUrl: 'https://github.com/ArielMAJ/EdgeSimPy.WEB.Sys',
     image: edgeSimPyImage,
-  },
-  {
-    id: 'gestao',
-    title: 'ARTA Gestão de Serviços',
-    technologies: ['React Native', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'Gemini', 'MCP'],
-    // Its own address is https://gestao.artadevs.tech, which doesn't open yet
-    appUrl: 'https://arta-gestao-web.vercel.app',
-    repoUrl: 'https://github.com/ArielMAJ/ARTA.Gestao.Sys',
-    image: gestaoImage,
   },
   {
     id: 'finances',
