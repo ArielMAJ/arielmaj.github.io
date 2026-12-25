@@ -176,6 +176,7 @@
     "loading": "Loading {title}...",
     "items": {
       "edgesimpy": "A microservices platform for configuring, running, and visualizing Edge Computing simulations, built around the EdgeSimPy simulator.",
+      "gestao": "Small companies keep track of their services, expenses and prices, with forms that each one sets up. AI fills them in from a photo of the notebook, and a person confirms.",
       "finances": "A web app to help you keep track of your expenses.",
       "ghviz": "Search GitHub accounts and explore their data, such as the share of template repositories a user has."
     }
