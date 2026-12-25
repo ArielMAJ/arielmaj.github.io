@@ -1,11 +1,12 @@
 'use client';
 
 import {PlayIcon} from '@heroicons/react/24/outline';
-import Image from 'next/image';
-import {useTranslations} from 'next-intl';
+import Image, {StaticImageData} from 'next/image';
+import {useLocale, useTranslations} from 'next-intl';
 import {FC, memo, MouseEvent, useCallback, useRef, useState} from 'react';
 
 import {projects, SectionId} from '../../data/content';
+import {pictures} from '../../data/pictures';
 import type {Project} from '../../data/types';
 import GithubIcon from '../Icon/GithubIcon';
 import Section from '../Layout/Section';
@@ -41,7 +42,8 @@ export default Portfolio;
 
 const ProjectCard: FC<{project: Project; onOpen: (project: OpenProject) => void}> = memo(({project, onOpen}) => {
   const t = useTranslations('projects');
-  const {id, appUrl, repoUrl, title, technologies, image} = project;
+  const {id, appUrl, repoUrl, title, technologies} = project;
+  const picture = pictures[id][useLocale()];
 
   const cardRef = useRef<HTMLElement>(null);
 
@@ -61,13 +63,9 @@ const ProjectCard: FC<{project: Project; onOpen: (project: OpenProject) => void}
       className="group relative flex flex-col overflow-hidden rounded-2xl bg-card shadow-lg ring-1 shadow-black/30 ring-line transition duration-300 focus-within:ring-orange-500 hover:ring-orange-500 motion-safe:hover:-translate-y-1"
       ref={cardRef}>
       <div className="relative overflow-hidden">
-        <Image
-          alt=""
-          className="aspect-video w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105"
-          placeholder="blur"
-          sizes="(min-width: 1024px) 500px, (min-width: 768px) 50vw, 100vw"
-          src={image}
-        />
+        {/* Both are here because the server doesn't know the mode. The browser only downloads the one that shows. */}
+        <Picture className="dark:hidden" src={picture.light} />
+        <Picture className="hidden dark:block" src={picture.dark} />
         <span
           aria-hidden="true"
           className="absolute right-3 bottom-3 flex items-center gap-x-1.5 rounded-full bg-neutral-900/90 px-3 py-1.5 text-xs font-medium text-white transition-colors group-hover:bg-orange-700">
@@ -108,4 +106,15 @@ const ProjectCard: FC<{project: Project; onOpen: (project: OpenProject) => void}
   );
 });
 
+const Picture: FC<{className: string; src: StaticImageData}> = memo(({className, src}) => (
+  <Image
+    alt=""
+    className={`aspect-video w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105 ${className}`}
+    placeholder="blur"
+    sizes="(min-width: 1024px) 500px, (min-width: 768px) 50vw, 100vw"
+    src={src}
+  />
+));
+
+Picture.displayName = 'Picture';
 ProjectCard.displayName = 'ProjectCard';

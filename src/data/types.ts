@@ -52,13 +52,17 @@ export interface SkillGroup {
   skills: Skill[];
 }
 
+export type ProjectId = keyof Messages['projects']['items'];
+
+/** The same page of the app in each mode */
+export type ProjectPicture = Record<'light' | 'dark', StaticImageData>;
+
 export interface Project {
-  id: keyof Messages['projects']['items'];
+  id: ProjectId;
   title: string;
   technologies: string[];
   appUrl: string;
   repoUrl: string;
-  image: StaticImageData;
 }
 
 export interface Publication {
