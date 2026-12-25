@@ -10,7 +10,11 @@ yarn dev      # http://localhost:3000
 yarn lint
 yarn compile  # checks the types
 yarn build
+yarn check:all # what every pull request checks, without changing the files
+yarn e2e       # browser tests, on a computer and a phone
 ```
+
+The first time, `npx playwright install chromium` downloads the browser of the tests.
 
 How the parts fit together: [docs/architecture.md](docs/architecture.md).
 
@@ -30,3 +34,10 @@ pick its flag in `src/components/LanguageMenu.tsx`. A missing text or flag fails
 
 [next-themes](https://github.com/pacocoursey/next-themes) follows the system until the visitor picks a mode. The colors
 of both modes are variables in `src/globalStyles.css`, used as Tailwind classes such as `bg-surface` and `text-body`.
+
+## Security
+
+- `next.config.ts` has the security headers. A new app in the portfolio needs its address there too, or the browser
+  won't open it inside the page.
+- Every pull request, and once a week, looks for known vulnerabilities, dangerous code and secrets.
+- Dependabot proposes updates to `dev` every month.
