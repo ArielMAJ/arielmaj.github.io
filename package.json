@@ -1,15 +1,15 @@
 {
   "name": "ariel-react-resume",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "private": true,
   "scripts": {
     "build": "next build",
     "clean": "rm -rf build-tsc .next",
     "compile": "next typegen && tsc --noEmit",
-    "predeploy": "yarn run build",
-    "deploy": "gh-pages -d .next",
     "dev": "next dev",
-    "lint": "prettier --write src && eslint --fix --max-warnings=0 src && stylelint \"src/**/*.css\"",
+    "check:all": "prettier --check src e2e *.ts && eslint --max-warnings=0 src e2e && stylelint \"src/**/*.css\" && yarn compile",
+    "e2e": "playwright test",
+    "lint": "prettier --write src e2e *.ts && eslint --fix --max-warnings=0 src e2e && stylelint \"src/**/*.css\"",
     "start": "next start"
   },
   "dependencies": {
@@ -24,6 +24,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
@@ -34,7 +35,6 @@
     "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "gh-pages": "^6.3.0",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
@@ -45,6 +45,9 @@
     "stylelint-prettier": "^5.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3"
+  },
+  "resolutions": {
+    "@tailwindcss/typography/postcss-selector-parser": "^6.1.6"
   },
   "engines": {
     "node": "22.x"

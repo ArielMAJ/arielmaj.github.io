@@ -1,0 +1,58 @@
+name: Security
+
+on:
+  pull_request:
+  # New vulnerabilities appear without any change here
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    name: Secrets and code
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Look for secrets in every commit
+        run: >
+          docker run --rm -v "$PWD:/code"
+          zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /code --redact --no-banner -v
+      - name: Look for dangerous code
+        if: always()
+        run: >
+          docker run --rm -v "$PWD:/src"
+          semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+          semgrep scan -q --error --metrics off
+          --config p/owasp-top-ten --config p/security-audit --config p/secrets --config p/typescript
+          --config p/github-actions
+
+  libraries:
+    name: Known vulnerabilities
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+      - name: What visitors use
+        run: yarn audit --groups dependencies
+      - name: The tools of who develops it
+        if: always()
+        run: |
+          # Yarn adds 8 for the high ones and 16 for the critical ones
+          yarn audit || [ $? -lt 8 ]
