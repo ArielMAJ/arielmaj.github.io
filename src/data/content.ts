@@ -14,10 +14,6 @@ import {
   WindowIcon,
 } from '@heroicons/react/24/outline';
 
-import edgeSimPyImage from '../images/portfolio/edgesimpy-web.png';
-import financesImage from '../images/portfolio/finances-manager.png';
-import gestaoImage from '../images/portfolio/gestao.png';
-import gitHubImage from '../images/portfolio/github-visualization.png';
 import type {Degree, Fact, Highlight, Job, Project, Publication, SkillGroup} from './types';
 
 /*
@@ -200,7 +196,6 @@ export const projects: Project[] = [
     technologies: ['Agentic AI', 'MCP', 'Gemini', 'FastAPI', 'PostgreSQL', 'Redis', 'React Native', 'TypeScript'],
     appUrl: 'https://gestao.artadevs.tech',
     repoUrl: 'https://github.com/ArielMAJ/ARTA.Gestao.Sys',
-    image: gestaoImage,
   },
   {
     id: 'edgesimpy',
@@ -208,7 +203,6 @@ export const projects: Project[] = [
     technologies: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'FastAPI', 'PostgreSQL', 'Vercel Blob', 'Docker'],
     appUrl: 'https://interface.edgesimpy.artadevs.tech',
     repoUrl: 'https://github.com/ArielMAJ/EdgeSimPy.WEB.Sys',
-    image: edgeSimPyImage,
   },
   {
     id: 'finances',
@@ -216,7 +210,6 @@ export const projects: Project[] = [
     technologies: ['Angular', 'Java', 'Spring Boot', 'PostgreSQL'],
     appUrl: 'https://front.finances.artadevs.tech',
     repoUrl: 'https://github.com/ArielMAJ/finances-frontend',
-    image: financesImage,
   },
   {
     id: 'ghviz',
@@ -224,7 +217,6 @@ export const projects: Project[] = [
     technologies: ['Vue', 'TypeScript', 'FastAPI'],
     appUrl: 'https://gh-viz.artadevs.tech',
     repoUrl: 'https://github.com/ArielMAJ/github-user-data-visualization',
-    image: gitHubImage,
   },
 ];
 
