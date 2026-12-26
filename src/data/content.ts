@@ -14,6 +14,7 @@ import {
   WindowIcon,
 } from '@heroicons/react/24/outline';
 
+import type {Locale} from '../i18n/routing';
 import type {Degree, Fact, Highlight, Job, Project, Publication, SkillGroup} from './types';
 
 /*
@@ -44,7 +45,12 @@ export const facts: Fact[] = [
   {id: 'employment', Icon: BuildingOffice2Icon},
 ];
 
-export const resumeFile = '/Ariel_Menezes_Resume.pdf';
+/** Made from `resume/`. Other sites link to the one in English, so its name can't change */
+export const resumeFiles: Record<Locale, string> = {
+  en: '/Ariel_Menezes_Resume.pdf',
+  'pt-BR': '/Ariel_Menezes_Curriculo_PT.pdf',
+  es: '/Ariel_Menezes_Curriculo_ES.pdf',
+};
 
 /** The numbers that a recruiter should see first */
 export const highlights: Highlight[] = [
@@ -112,9 +118,16 @@ export const skillGroups: SkillGroup[] = [
     Icon: CpuChipIcon,
     skills: [
       {term: 'agents'},
-      {term: 'llm'},
-      {term: 'workflows'},
+      'MCP',
       {term: 'multiAgent'},
+      {term: 'llm'},
+      'Tool calling',
+      {term: 'context'},
+      {term: 'evals'},
+      {term: 'observability'},
+      'Guardrails',
+      'Human-in-the-loop',
+      {term: 'multimodal'},
       {term: 'vision'},
       'TensorFlow & Keras',
       'OpenCV',

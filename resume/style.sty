@@ -1,0 +1,23 @@
+% The look that the resumes in every language share
+\usepackage[a4paper,left=1.25cm,right=1.25cm,top=1.3cm,bottom=1.1cm]{geometry}
+\usepackage{fontspec,enumitem}
+\usepackage[hidelinks,pdfauthor={Ariel Menezes de Almeida Júnior}]{hyperref}
+\setmainfont{Liberation Sans Narrow}
+\setlength{\parindent}{0pt}\pagestyle{empty}\linespread{1.06}\frenchspacing
+\setlist[itemize]{leftmargin=1.1cm,labelsep=.35cm,itemsep=0pt,topsep=0pt,parsep=0pt}
+\newcommand{\sect}[1]{\par\vspace{7pt}{\large\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\job}[2]{\vspace{4pt}\textbf{#1}\hfill #2\par}
+\newcommand{\about}{\textasciitilde}
+\newcommand{\contact}{%
+  \begin{center}{\Large\textbf{Ariel Menezes de Almeida Júnior}}\\[2pt]
+  \href{mailto:almeidajr.ariel@gmail.com}{almeidajr.ariel@gmail.com} |
+  \href{https://www.linkedin.com/in/ariel-menezes}{linkedin.com/in/ariel-menezes} |
+  \href{https://github.com/ArielMAJ}{github.com/ArielMAJ} |
+  \href{https://ariel.artadevs.tech/}{ariel.artadevs.tech}\end{center}
+  \vspace{-9pt}\hrule}
+\newcommand{\project}{\href{https://gestao.artadevs.tech}{gestao.artadevs.tech}}
+\newcommand{\papers}{%
+  \textbf{IGNIS: A Multi-Agent Orchestration Strategy for Latency-Sensitive Smart City Applications}, IEEE ISC2\hfill 2026\par
+  \textbf{Enhancing diagnostic accuracy of multiple myeloma through ML-driven analysis...}, \href{https://doi.org/10.1038/s41598-024-61420-9}{Scientific Reports 14, 11176}\hfill 2024\par
+  \textbf{Ethics of AI: Do the face detection models act with prejudice?}, \href{https://doi.org/10.1007/978-3-030-91699-2_7}{BRACIS}\hfill 2021}
+\hyphenpenalty=10000\emergencystretch=2em

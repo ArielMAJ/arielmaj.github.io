@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+
 import {expect} from '@playwright/test';
 
 import {languages, test} from './helpers';
@@ -29,6 +31,25 @@ for (const {code, path, texts} of languages) {
     const address = new URL((await mail())!);
     expect(address.searchParams.get('subject')).toBe(contact.subject.replace('{name}', 'Ana & João'));
     expect(address.searchParams.get('body')).toBe('Olá!\nTudo bem? 100%\n\nAna & João\nana@example.com');
+  });
+}
+
+const resumes = {
+  en: 'Ariel_Menezes_Resume.pdf',
+  'pt-BR': 'Ariel_Menezes_Curriculo_PT.pdf',
+  es: 'Ariel_Menezes_Curriculo_ES.pdf',
+};
+
+for (const {code, path, texts} of languages) {
+  test(`the resume downloads in ${code}`, async ({page}) => {
+    await page.goto(path);
+    const download = page.waitForEvent('download');
+    await page.getByRole('link', {name: texts.resume.download}).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe(resumes[code]);
+    const pdf = await readFile(await file.path());
+    expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+    expect(pdf.equals(await readFile(`public/${resumes[code]}`))).toBe(true);
   });
 }
 

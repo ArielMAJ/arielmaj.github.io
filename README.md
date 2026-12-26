@@ -30,6 +30,17 @@ the visitor's country, and English.
 To add a language, add it to `src/i18n/routing.ts` and `src/i18n/messages.ts`, create its file in `src/messages`, and
 pick its flag in `src/components/LanguageMenu.tsx`. A missing text or flag fails the build.
 
+## Resume
+
+The download button gives the resume in the language of the page. The three PDFs in `public/` are made from
+`resume/*.tex`, with XeLaTeX and the font Liberation Sans Narrow:
+
+```bash
+resume/build.sh
+```
+
+It fails if one of them doesn't fit in one page.
+
 ## Light and dark modes
 
 [next-themes](https://github.com/pacocoursey/next-themes) follows the system until the visitor picks a mode. The colors

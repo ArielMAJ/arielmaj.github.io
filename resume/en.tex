@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{style}
+\hypersetup{pdftitle={Ariel Menezes - Software Engineer Resume},pdflang={en}}
+\begin{document}
+\contact
+\sect{ABOUT}
+Software Engineer and AI researcher with over five years of experience, taking AI and backend systems from requirements to production. Built AI agents that resolve support tickets at a fintech and worked as a consultant for a major Brazilian bank. PhD student researching multi-agent systems.
+\sect{PROFESSIONAL EXPERIENCE}
+\job{Software Engineer, Certisign}{Aug 2026 - Present}
+\begin{itemize}
+\item Root-cause and fix incidents, bugs, and bottlenecks in a legacy system with high-availability and compliance requirements.
+\item Cut document search page load from 120s to under 500ms (main query \about900x faster) by replacing full-table in-memory loads and N+1 queries with filtered database queries.
+\end{itemize}
+\job{Software Engineer, IBM}{Jan 2025 - Aug 2026}
+\begin{itemize}
+\item Worked as a consultant for a major Brazilian bank, shaping solutions with architects and product teams and implementing them with Java (Spring Boot), Node.js, and React on AWS and OpenShift.
+\item Built event-driven backend systems for payments and lending on a platform that originated R\$ 5.6 billion in rural credit in 2025, including idempotent, validated REST APIs and backoff-based retry pipelines in the payment hot path.
+\item Technically led a 7-engineer team, driving architectural decisions, code review standards, and pair programming.
+\end{itemize}
+\job{Software Engineer, Solfácil}{May 2023 - Jan 2025}
+\begin{itemize}
+\item Built an AI-driven support ticket triage system that routes requests to specialized agents to resolve them, diagnose the root cause, or answer from live data, automatically resolving \about20\% of tickets (1h+ to minutes) and speeding up another \about40\%.
+\item Built self-healing workers for legacy-system failures; combined with the AI automation, they cut manual ticket volume by \about30\%.
+\item Automated failed-payment recovery with an idempotent retry pipeline (Kafka, dead-letter queue, alerting), recovering hundreds of payments per month without duplicates or delayed payouts.
+\end{itemize}
+\job{Undergraduate Professor, SENAI CIMATEC University}{Feb 2024 - Present}
+\begin{itemize}
+\item Teach AI, Web Development, Operations, Cloud, and Security. Guided over five student teams delivering production applications for industry partners such as Ford Motor Company Brasil, from requirements to deployment.
+\end{itemize}
+\job{A.I. Researcher (full-time), Federal University of Bahia (UFBA)}{Mar 2021 - May 2023}
+\begin{itemize}
+\item Built datasets and trained and deployed computer vision models for public transportation and health (Scientific Reports).
+\end{itemize}
+\job{Personal project: ARTA Gestão de Serviços, \project}{2026}
+\begin{itemize}
+\item Built an AI agent that turns notebook photos, voice messages, and text into priced records for small service companies, with tool calling, its own MCP server (OAuth) for Claude and Gemini, evals, and a person confirming every change.
+\end{itemize}
+\sect{TECHNICAL SKILLS}
+\textbf{AI:} Agentic AI, multi-agent systems, MCP, LLM APIs (Gemini), tool calling, prompt and context engineering, LLM evals and observability, guardrails, human-in-the-loop, multimodal AI, machine learning, computer vision, causal inference\par
+\textbf{Languages, frameworks:} Python (FastAPI, Flask), Java (Spring Boot), C\#, TypeScript (Node.js, React, Angular, Vue.js), Elixir, SQL\par
+\textbf{Cloud and data:} AWS (SQS, SNS, S3), Google Cloud (Functions, Pub/Sub, Storage), OpenShift, Docker, CI/CD, PostgreSQL, SQL Server, MongoDB, DynamoDB, Redis, Kafka, RabbitMQ\par
+\textbf{Practices:} Microservices, event-driven systems, REST APIs, GraphQL, system design, TDD, data structures and algorithms
+\sect{PUBLICATIONS}
+\papers
+\sect{EDUCATION AND LANGUAGES}
+\textbf{PhD in Computer Science}, Federal University of Bahia (UFBA)\hfill 2024 - Present\par
+\textbf{Master's degree in Computer Science}, Federal University of Bahia (UFBA), overall score 9.0\hfill 2021 - 2024\par
+\textbf{Bachelor's degree in Electrical Engineering}, Universidade Salvador (UNIFACS)\hfill 2016 - 2020\par
+\textbf{Languages:} Portuguese (native), English (C2, EF SET 80/100)
+\end{document}
