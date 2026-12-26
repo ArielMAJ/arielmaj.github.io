@@ -45,7 +45,7 @@
     }
   },
   "resume": {
-    "download": "Descargar currículum (PDF en inglés)",
+    "download": "Descargar currículum (PDF)",
     "present": "Actualidad",
     "technologies": "Tecnologías",
     "work": "Experiencia",
@@ -154,16 +154,19 @@
       }
     },
     "terms": {
-      "agents": "Agentes de IA",
-      "llm": "Integración con API de LLM",
-      "workflows": "Flujos con agentes",
+      "agents": "IA agéntica",
+      "llm": "API de LLM",
       "multiAgent": "Sistemas multiagente",
       "vision": "Visión por computadora",
       "rest": "API REST",
       "microservices": "Microservicios",
       "microfrontends": "Microfrontends",
       "eventDriven": "Sistemas orientados a eventos",
-      "patterns": "SOLID y patrones de diseño"
+      "patterns": "SOLID y patrones de diseño",
+      "context": "Ingeniería de prompts y contexto",
+      "evals": "Evals de LLM",
+      "observability": "Observabilidad de LLM",
+      "multimodal": "IA multimodal"
     }
   },
   "projects": {

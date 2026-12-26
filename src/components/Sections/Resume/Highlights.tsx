@@ -1,12 +1,13 @@
 import {ArrowDownTrayIcon} from '@heroicons/react/24/outline';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {FC, memo} from 'react';
 
-import {highlights, resumeFile} from '../../../data/content';
+import {highlights, resumeFiles} from '../../../data/content';
 
 /** The best results in a glance, and the resume to download */
 const Highlights: FC = memo(() => {
   const t = useTranslations('resume');
+  const locale = useLocale();
   return (
     <div className="flex flex-col items-center gap-y-6 pb-12">
       <ul className="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
@@ -21,7 +22,7 @@ const Highlights: FC = memo(() => {
       <a
         className="flex items-center gap-x-2 rounded-full bg-orange-600 px-6 py-3 text-center font-bold text-white shadow-md transition-colors hover:bg-orange-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
         download
-        href={resumeFile}>
+        href={resumeFiles[locale]}>
         <ArrowDownTrayIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
         {t('download')}
       </a>

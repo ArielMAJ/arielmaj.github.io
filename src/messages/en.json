@@ -154,16 +154,19 @@
       }
     },
     "terms": {
-      "agents": "AI agents",
-      "llm": "LLM API integration",
-      "workflows": "Agentic workflows",
+      "agents": "Agentic AI",
+      "llm": "LLM APIs",
       "multiAgent": "Multi-agent systems",
       "vision": "Computer vision",
       "rest": "REST APIs",
       "microservices": "Microservices",
       "microfrontends": "Microfrontends",
       "eventDriven": "Event-driven systems",
-      "patterns": "SOLID & Design Patterns"
+      "patterns": "SOLID & Design Patterns",
+      "context": "Prompt & context engineering",
+      "evals": "LLM evals",
+      "observability": "LLM observability",
+      "multimodal": "Multimodal AI"
     }
   },
   "projects": {
