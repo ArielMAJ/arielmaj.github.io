@@ -65,6 +65,23 @@ export interface Project {
   repoUrl: string;
 }
 
+export interface FeaturedProject extends Project {
+  id: keyof Messages['projects']['platform']['apps'];
+  Icon: Icon;
+}
+
+export interface EarlierProject extends Project {
+  year: number;
+}
+
+export interface PlatformService {
+  id: keyof Messages['projects']['platform']['items'];
+  name: string;
+  technologies: string[];
+  repoUrl: string;
+  Icon: Icon;
+}
+
 export interface Publication {
   id: keyof Messages['publications']['items'];
   title: string;
