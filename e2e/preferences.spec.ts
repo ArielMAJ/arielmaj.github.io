@@ -28,7 +28,7 @@ test('changing the language stays in the same part of the page, and is remembere
   await page.getByRole('button', {name: 'Language: English'}).click();
   await page.getByRole('option', {name: 'Español'}).click();
   await expect(page).toHaveURL('/es#portfolio');
-  await expect(page.getByRole('heading', {name: 'Proyectos'})).toBeInViewport();
+  await expect(page.getByRole('heading', {name: 'Proyectos', exact: true})).toBeInViewport();
   await page.goto('/');
   await expect(page).toHaveURL('/es');
 });

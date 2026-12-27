@@ -182,6 +182,29 @@
       "gestao": "An AI agent that does the paperwork of small service companies. It turns notebook photos, voice messages and plain requests into priced records, checks the math, and leaves the final word to a person. Claude and Gemini can connect to it through MCP.",
       "finances": "A web app to help you keep track of your expenses.",
       "ghviz": "Search GitHub accounts and explore their data, such as the share of template repositories a user has."
+    },
+    "groups": {
+      "featured": "Featured",
+      "platform": "ARTA Platform",
+      "earlier": "Earlier projects"
+    },
+    "platform": {
+      "intro": "Services that I built once and that every app shares, each with its own key, accounts and limits. Both projects above run on them.",
+      "usedBy": "Apps",
+      "services": "Shared services",
+      "control": "Control",
+      "items": {
+        "sso": "Accounts and logins, separate for each app",
+        "credits": "Usage, prices and limits, with what the AI really costs",
+        "flags": "Features turned on by person or percentage, with the OpenFeature protocol",
+        "notifications": "Emails for every app, never sent twice",
+        "backofficeWeb": "One site to manage the logins, credits and features of every app",
+        "backofficeApi": "Checks who is asking and passes each change on to the services"
+      },
+      "apps": {
+        "gestao": "AI agent for service companies",
+        "edgesimpy": "Edge Computing simulator"
+      }
     }
   },
   "publications": {

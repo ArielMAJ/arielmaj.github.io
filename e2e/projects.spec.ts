@@ -30,3 +30,13 @@ for (const [title, address] of Object.entries(apps)) {
     await expect(page.getByRole('heading', {name: title})).toBeVisible();
   });
 }
+
+test('the platform shows what the apps share, with the code of each service', async ({page}) => {
+  await page.goto('/');
+  const services = ['SSO', 'Credits', 'Flags', 'Notifications', 'Backoffice.WEB', 'Backoffice.API'];
+  for (const service of services) {
+    const link = page.getByRole('link', {name: `ARTA.${service} source code on GitHub`});
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', `https://github.com/ArielMAJ/ARTA.${service}`);
+  }
+});
