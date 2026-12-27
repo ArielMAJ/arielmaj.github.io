@@ -182,6 +182,29 @@
       "gestao": "Um agente de IA que cuida da papelada de pequenas empresas de serviços. Ele transforma fotos do caderno, áudios e pedidos em texto em registros com preço, confere as contas e deixa a palavra final com uma pessoa. Claude e Gemini podem se conectar a ele por MCP.",
       "finances": "Um app web para ajudar você a acompanhar seus gastos.",
       "ghviz": "Busque contas do GitHub e explore seus dados, como a proporção de repositórios que são modelos."
+    },
+    "groups": {
+      "featured": "Em destaque",
+      "platform": "Plataforma ARTA",
+      "earlier": "Projetos anteriores"
+    },
+    "platform": {
+      "intro": "Serviços que construí uma vez e que todos os apps compartilham, cada um com sua chave, suas contas e seus limites. Os dois projetos acima rodam sobre eles.",
+      "usedBy": "Apps",
+      "services": "Serviços compartilhados",
+      "control": "Controle",
+      "items": {
+        "sso": "Contas e logins, separados para cada app",
+        "credits": "Uso, preços e limites, com o custo real da IA",
+        "flags": "Recursos ligados por pessoa ou porcentagem, com o protocolo OpenFeature",
+        "notifications": "E-mails de todos os apps, nunca enviados duas vezes",
+        "backofficeWeb": "Um só site para cuidar dos logins, créditos e recursos de todos os apps",
+        "backofficeApi": "Confere quem está pedindo e repassa cada mudança aos serviços"
+      },
+      "apps": {
+        "gestao": "Agente de IA para empresas de serviços",
+        "edgesimpy": "Simulador de computação de borda"
+      }
     }
   },
   "publications": {

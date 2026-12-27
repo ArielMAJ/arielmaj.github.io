@@ -1,13 +1,19 @@
 import {
   AcademicCapIcon,
+  AdjustmentsHorizontalIcon,
+  BanknotesIcon,
   BeakerIcon,
   BuildingOffice2Icon,
   CircleStackIcon,
   CloudIcon,
+  ComputerDesktopIcon,
   CpuChipIcon,
   CubeTransparentIcon,
+  EnvelopeIcon,
   FireIcon,
   FlagIcon,
+  KeyIcon,
+  MapIcon,
   ScaleIcon,
   ServerStackIcon,
   SparklesIcon,
@@ -15,7 +21,17 @@ import {
 } from '@heroicons/react/24/outline';
 
 import type {Locale} from '../i18n/routing';
-import type {Degree, Fact, Highlight, Job, Project, Publication, SkillGroup} from './types';
+import type {
+  Degree,
+  EarlierProject,
+  Fact,
+  FeaturedProject,
+  Highlight,
+  Job,
+  PlatformService,
+  Publication,
+  SkillGroup,
+} from './types';
 
 /*
  * What is the same in every language. The texts are in `src/messages`, under the ids used here.
@@ -202,13 +218,14 @@ export const certifications = [
   'Launching into Machine Learning (Google Cloud)',
 ];
 
-export const projects: Project[] = [
+export const featuredProjects: FeaturedProject[] = [
   {
     id: 'gestao',
     title: 'ARTA Gestão de Serviços',
     technologies: ['Agentic AI', 'MCP', 'Gemini', 'FastAPI', 'PostgreSQL', 'Redis', 'React Native', 'TypeScript'],
     appUrl: 'https://gestao.artadevs.tech',
     repoUrl: 'https://github.com/ArielMAJ/ARTA.Gestao.Sys',
+    Icon: SparklesIcon,
   },
   {
     id: 'edgesimpy',
@@ -216,9 +233,63 @@ export const projects: Project[] = [
     technologies: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'FastAPI', 'PostgreSQL', 'Vercel Blob', 'Docker'],
     appUrl: 'https://interface.edgesimpy.artadevs.tech',
     repoUrl: 'https://github.com/ArielMAJ/EdgeSimPy.WEB.Sys',
+    Icon: MapIcon,
+  },
+];
+
+/** What every app shares. The backoffice is apart, as it controls the others */
+export const platformServices: PlatformService[] = [
+  {
+    id: 'sso',
+    name: 'ARTA.SSO',
+    technologies: ['FastAPI', 'PostgreSQL', 'Redis'],
+    repoUrl: 'https://github.com/ArielMAJ/ARTA.SSO',
+    Icon: KeyIcon,
   },
   {
+    id: 'credits',
+    name: 'ARTA.Credits',
+    technologies: ['FastAPI', 'PostgreSQL'],
+    repoUrl: 'https://github.com/ArielMAJ/ARTA.Credits',
+    Icon: BanknotesIcon,
+  },
+  {
+    id: 'flags',
+    name: 'ARTA.Flags',
+    technologies: ['FastAPI', 'OpenFeature'],
+    repoUrl: 'https://github.com/ArielMAJ/ARTA.Flags',
+    Icon: AdjustmentsHorizontalIcon,
+  },
+  {
+    id: 'notifications',
+    name: 'ARTA.Notifications',
+    technologies: ['FastAPI', 'SMTP'],
+    repoUrl: 'https://github.com/ArielMAJ/ARTA.Notifications',
+    Icon: EnvelopeIcon,
+  },
+];
+
+export const backoffice: PlatformService[] = [
+  {
+    id: 'backofficeWeb',
+    name: 'ARTA.Backoffice.WEB',
+    technologies: ['React Native', 'TypeScript'],
+    repoUrl: 'https://github.com/ArielMAJ/ARTA.Backoffice.WEB',
+    Icon: ComputerDesktopIcon,
+  },
+  {
+    id: 'backofficeApi',
+    name: 'ARTA.Backoffice.API',
+    technologies: ['FastAPI', 'Redis'],
+    repoUrl: 'https://github.com/ArielMAJ/ARTA.Backoffice.API',
+    Icon: ServerStackIcon,
+  },
+];
+
+export const earlierProjects: EarlierProject[] = [
+  {
     id: 'finances',
+    year: 2024,
     title: 'Finances Manager',
     technologies: ['Angular', 'Java', 'Spring Boot', 'PostgreSQL'],
     appUrl: 'https://front.finances.artadevs.tech',
@@ -226,6 +297,7 @@ export const projects: Project[] = [
   },
   {
     id: 'ghviz',
+    year: 2023,
     title: 'GitHub User Data Visualization',
     technologies: ['Vue', 'TypeScript', 'FastAPI'],
     appUrl: 'https://gh-viz.artadevs.tech',
