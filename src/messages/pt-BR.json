@@ -146,11 +146,11 @@
       },
       "cloud": {
         "name": "Nuvem e DevOps",
-        "highlight": "Entreguei software bancário na AWS e OpenShift na IBM."
+        "highlight": "Pela IBM, entreguei software bancário na AWS e no OpenShift."
       },
       "frontend": {
         "name": "Frontend",
-        "highlight": "Usei Vue na Solfácil, React e Angular em grandes bancos pela IBM, e hoje uso os dois na Certisign, principalmente React."
+        "highlight": "Desenvolvi interfaces para dois dos maiores bancos do Brasil, uma fintech e uma certificadora digital."
       }
     },
     "terms": {
