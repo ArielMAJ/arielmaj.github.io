@@ -167,7 +167,8 @@
       "evals": "Evals de LLM",
       "observability": "Observabilidad de LLM",
       "multimodal": "IA multimodal"
-    }
+    },
+    "flipHint": "Girar tarjeta"
   },
   "projects": {
     "title": "Proyectos",
@@ -223,16 +224,16 @@
       "myeloma": {
         "shortTitle": "Diagnóstico de mieloma múltiple",
         "summary": "El mieloma múltiple es un cáncer de la sangre que los especialistas buscan en imágenes de médula ósea. Construimos un conjunto de datos con cada célula etiquetada y un modelo de aprendizaje profundo que encuentra las células plasmáticas por ellos.",
-        "value": "3.822",
-        "label": "células etiquetadas en 512 imágenes",
-        "text": "El nuevo conjunto de datos se usó para entrenar un modelo YOLOv7, que alcanzó un F1 medio de 0,81 en validación cruzada de 10 particiones."
+        "value": "176.000+",
+        "label": "casos nuevos en el mundo en un año",
+        "text": "El diagnóstico avanzado del cáncer no debería ser solo para hospitales con equipos caros. Creamos una IA que asume la parte lenta y manual del examen y encuentra por sí sola 8 de cada 10 células clave, a bajo costo. Los resultados ya llegaron al sistema público de salud de Brasil."
       },
       "ethics": {
         "shortTitle": "Ética en la IA",
         "summary": "Probamos si los modelos de detección de rostros funcionan igual de bien para todas las personas, con imágenes de un sistema real que previene el fraude en el transporte público de Salvador, Brasil.",
-        "value": "1.038",
-        "label": "imágenes reales en una auditoría de equidad",
-        "text": "Especialistas etiquetaron las imágenes, y pruebas estadísticas compararon YOLO, MTCNN y ResNet entre grupos demográficos. La precisión no fue igual para todos, lo que muestra por qué los sistemas de IA necesitan controles de equidad antes de desplegarse."
+        "value": "1M+",
+        "label": "de pasajeros al día en los autobuses donde funciona esta IA",
+        "text": "La IA combate el fraude en los 1.680 autobuses de Salvador, pero un error puede bloquear la tarjeta de un pasajero honesto. Auditamos la detección de rostros, mostramos que fallaba más con algunos grupos y luego encontramos una forma de reducir los errores a la mitad en pruebas."
       }
     },
     "topics": {
@@ -240,11 +241,11 @@
       "edge": "Computación en el borde",
       "cities": "Ciudades inteligentes",
       "deepLearning": "Aprendizaje profundo",
-      "healthcare": "Salud",
-      "dataset": "Nuevo conjunto de datos",
-      "ethics": "Ética en la IA",
       "vision": "Visión por computadora",
-      "fairness": "Equidad"
+      "fairness": "Equidad",
+      "publicHealth": "Salud pública",
+      "openSource": "Código abierto",
+      "responsibleAi": "IA responsable"
     }
   },
   "contact": {
