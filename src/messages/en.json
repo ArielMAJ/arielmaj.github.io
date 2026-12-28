@@ -167,7 +167,8 @@
       "evals": "LLM evals",
       "observability": "LLM observability",
       "multimodal": "Multimodal AI"
-    }
+    },
+    "flipHint": "Flip card"
   },
   "projects": {
     "title": "Projects",
@@ -223,16 +224,16 @@
       "myeloma": {
         "shortTitle": "Multiple myeloma diagnosis",
         "summary": "Multiple myeloma is a blood cancer that specialists look for in images of bone marrow. We built a dataset labeled by cell and a deep learning model that finds the plasma cells for them.",
-        "value": "3,822",
-        "label": "labeled cells in 512 images",
-        "text": "The new dataset was used to train a YOLOv7 model, which reached an average F1 score of 0.81 in 10-fold cross-validation."
+        "value": "176,000+",
+        "label": "new cases worldwide in one year",
+        "text": "Advanced cancer diagnosis shouldn't be only for hospitals with expensive equipment. We built an AI that takes on the slow, manual part of the exam and spots 8 in 10 of the key cells by itself, at low cost. The results have already reached Brazil's public health system."
       },
       "ethics": {
         "shortTitle": "Ethics of AI",
         "summary": "We tested whether face detection models work equally well for everyone, using images from a real system that prevents fraud on public transportation in Salvador, Brazil.",
-        "value": "1,038",
-        "label": "real-world images in a fairness audit",
-        "text": "Specialists labeled the images, and statistical tests compared YOLO, MTCNN, and ResNet across demographic groups. Accuracy was not equal for everyone, which shows why AI systems need fairness checks before they are deployed."
+        "value": "1M+",
+        "label": "passengers a day on the buses where this AI runs",
+        "text": "AI fights fraud on Salvador's 1,680 buses, but one mistake can block an honest passenger's card. We audited its face detection, showed that it failed some groups more than others, and then found a way to cut its errors in half in tests."
       }
     },
     "topics": {
@@ -240,11 +241,11 @@
       "edge": "Edge computing",
       "cities": "Smart cities",
       "deepLearning": "Deep learning",
-      "healthcare": "Healthcare",
-      "dataset": "New dataset",
-      "ethics": "AI ethics",
       "vision": "Computer vision",
-      "fairness": "Fairness"
+      "fairness": "Fairness",
+      "publicHealth": "Public health",
+      "openSource": "Open source",
+      "responsibleAi": "Responsible AI"
     }
   },
   "contact": {

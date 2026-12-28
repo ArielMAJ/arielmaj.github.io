@@ -167,7 +167,8 @@
       "evals": "Evals de LLM",
       "observability": "Observabilidade de LLM",
       "multimodal": "IA multimodal"
-    }
+    },
+    "flipHint": "Virar cartão"
   },
   "projects": {
     "title": "Projetos",
@@ -223,16 +224,16 @@
       "myeloma": {
         "shortTitle": "Diagnóstico de mieloma múltiplo",
         "summary": "O mieloma múltiplo é um câncer do sangue que especialistas procuram em imagens da medula óssea. Construímos uma base de dados com cada célula rotulada e um modelo de aprendizado profundo que encontra os plasmócitos para eles.",
-        "value": "3.822",
-        "label": "células rotuladas em 512 imagens",
-        "text": "A nova base de dados foi usada para treinar um modelo YOLOv7, que alcançou F1-score médio de 0,81 na validação cruzada com 10 partições."
+        "value": "176.000+",
+        "label": "novos casos no mundo em um ano",
+        "text": "Diagnóstico avançado de câncer não deveria ser só para hospitais com equipamentos caros. Criamos uma IA que assume a parte lenta e manual do exame e encontra sozinha 8 em cada 10 células-chave, a baixo custo. Os resultados já chegaram ao sistema público de saúde do Brasil."
       },
       "ethics": {
         "shortTitle": "Ética em IA",
         "summary": "Testamos se modelos de detecção de rostos funcionam igualmente bem para todas as pessoas, usando imagens de um sistema real que previne fraudes no transporte público de Salvador.",
-        "value": "1.038",
-        "label": "imagens reais em uma auditoria de equidade",
-        "text": "Especialistas rotularam as imagens, e testes estatísticos compararam YOLO, MTCNN e ResNet entre grupos demográficos. A precisão não foi igual para todos, o que mostra por que sistemas de IA precisam de verificações de equidade antes de serem implantados."
+        "value": "1M+",
+        "label": "de passageiros por dia nos ônibus em que essa IA funciona",
+        "text": "A IA combate fraudes nos 1.680 ônibus de Salvador, mas um erro pode bloquear o cartão de um passageiro honesto. Auditamos a detecção de rostos, mostramos que ela falhava mais com alguns grupos e depois encontramos uma forma de cortar os erros pela metade em testes."
       }
     },
     "topics": {
@@ -240,11 +241,11 @@
       "edge": "Computação de borda",
       "cities": "Cidades inteligentes",
       "deepLearning": "Aprendizado profundo",
-      "healthcare": "Saúde",
-      "dataset": "Nova base de dados",
-      "ethics": "Ética em IA",
       "vision": "Visão computacional",
-      "fairness": "Equidade"
+      "fairness": "Equidade",
+      "publicHealth": "Saúde pública",
+      "openSource": "Código aberto",
+      "responsibleAi": "IA responsável"
     }
   },
   "contact": {
