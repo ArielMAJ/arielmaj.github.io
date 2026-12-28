@@ -35,6 +35,7 @@ const PublicationCard: FC<{publication: Publication}> = memo(
   ({publication: {id, title, authors, venue, year, topics, accent, url, Icon}}) => {
     const t = useTranslations('publications');
     const shortTitle = t(`items.${id}.shortTitle`);
+    const value = t(`items.${id}.value`);
     const colors = accents[accent];
 
     return (
@@ -57,8 +58,14 @@ const PublicationCard: FC<{publication: Publication}> = memo(
                 'relative pt-8 transition delay-200 duration-500 motion-reduce:transition-none',
                 flipped ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
               )}>
-              <span className="block text-6xl font-extrabold tracking-tight">{t(`items.${id}.value`)}</span>
-              <span className="block pt-1 text-lg font-semibold">{t(`items.${id}.label`)}</span>
+              <span
+                className={classNames(
+                  'block font-extrabold tracking-tight',
+                  value.length > 6 ? 'text-5xl' : 'text-6xl',
+                )}>
+                {value}
+              </span>
+              <span className="block pt-1 text-lg font-semibold text-balance">{t(`items.${id}.label`)}</span>
             </p>
             <p className="relative pt-4 text-sm leading-relaxed text-white/90">{t(`items.${id}.text`)}</p>
             <ul className="relative mt-auto flex flex-wrap gap-2 pt-6">
@@ -116,7 +123,7 @@ const PublicationCard: FC<{publication: Publication}> = memo(
           </>
         }
         frontClassName="paper bg-card p-6 font-serif ring-1 ring-line"
-        iconClassName="text-muted"
+        iconClassName="text-neutral-600"
         label={shortTitle}
       />
     );
